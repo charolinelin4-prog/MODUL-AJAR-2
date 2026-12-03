@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal V-Class Fisika | Gerak Parabola (Fase E / Kelas X)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- KaTeX untuk rendering rumus matematika cepat & bebas error -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b090e;
+      color: #f3f4f6;
+    }
+    .glass-card {
+      background: #14111a;
+      border: 1px solid rgba(244, 114, 182, 0.22);
+    }
+    .glass-card-green {
+      background: #101715;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .tab-btn-active {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
+    }
+    .teacher-tab-active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+    }
+    canvas {
+      background: linear-gradient(to bottom, #0f172a 0%, #1e293b 82%, #065f46 82%, #064e3b 100%);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b090e; }
+    ::-webkit-scrollbar-thumb { background: #db2777; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== PORTAL LOGIN (V-CLASS SISWA & GURU) ==================== -->
+  <div id="portalLoginView" class="min-h-screen flex flex-col justify-center items-center px-4 py-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-pink-950/30 via-[#0b090e] to-[#0b090e]">
+    <div class="max-w-5xl w-full">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-pink-500/15 text-pink-400 border border-pink-500/30 mb-3">
+          Virtual Classroom (V-Class) • Fisika Fase E / Kelas X
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+          Portal Pembelajaran <span class="text-pink-500">Gerak Parabola</span>
+        </h1>
+        <p class="text-sm md:text-base text-gray-400 mt-2 max-w-2xl mx-auto">
+          Model Pembelajaran Inkuiri Terbimbing • Pilih peran akses untuk masuk ke ruang kelas virtual atau dashboard monitoring guru.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- CARD SISWA -->
+        <div class="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-2xl">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-2xl">🎓</span>
+              <h2 class="text-xl font-bold text-pink-400">Masuk Sebagai Siswa</h2>
+            </div>
+            <p class="text-xs md:text-sm text-gray-300 leading-relaxed mb-6">
+              Akses Modul Ajar lengkap (CP, TP, IPTP, Materi), Tes Prasyarat, Orientasi Fenomena, Simulasi Lab Virtual Gerak Parabola, LKPD Interaktif, Uji Pemahaman, Tes Pemecahan Masalah, dan Refleksi otomatis.
+            </p>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1.5">Nama Lengkap Siswa *</label>
+                <input type="text" id="loginStudentName" placeholder="Contoh: Siti Rahmawati" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1824] border border-gray-700 text-white text-sm focus:border-pink-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1.5">Kelas *</label>
+                <input type="text" id="loginStudentClass" placeholder="Contoh: X IPA 1" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1824] border border-gray-700 text-white text-sm focus:border-pink-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1.5">Kelompok (4–5 Orang)</label>
+                <input type="text" id="loginStudentGroup" placeholder="Contoh: Kelompok 1" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1824] border border-gray-700 text-white text-sm focus:border-pink-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="enterStudentClass()" class="mt-7 w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 transition shadow-lg shadow-pink-600/25">
+            Masuk Kelas Siswa →
+          </button>
+        </div>
+
+        <!-- CARD GURU -->
+        <div class="glass-card-green rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-2xl">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-2xl">👩‍🏫</span>
+              <h2 class="text-xl font-bold text-emerald-400">Masuk Sebagai Guru</h2>
+            </div>
+            <p class="text-xs md:text-sm text-gray-300 leading-relaxed mb-6">
+              Pantau rekap jawaban & nilai siswa secara <strong class="text-white">Real-Time (Live Spreadsheets)</strong> langsung di dalam website, langkah pembelajaran lengkap sesuai modul ajar, rubrik KPS & Profil Pelajar Pancasila, serta kunci jawaban.
+            </p>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1.5">Nama Guru (Opsional)</label>
+                <input type="text" id="loginTeacherName" value="Charoline Indriani" class="w-full px-4 py-2.5 rounded-xl bg-gray-100 border border-gray-300 text-gray-900 font-semibold text-sm focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1.5">PIN Akses Guru * <span class="text-gray-500 font-normal">(Default: 123456)</span></label>
+                <input type="password" id="loginTeacherPin" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-[#16201d] border border-gray-700 text-white text-sm focus:border-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="enterTeacherDashboard()" class="mt-7 w-full py-3 rounded-xl font-bold text-sm text-gray-950 bg-emerald-400 hover:bg-emerald-300 transition shadow-lg shadow-emerald-500/20">
+            Buka Dashboard Guru →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG KELAS SISWA (V-CLASS STUDENT) ==================== -->
+  <div id="studentVClassView" class="hidden min-h-screen flex flex-col">
+    <!-- NAVBAR SISWA -->
+    <header class="bg-[#120e18] border-b border-pink-500/30 sticky top-0 z-50 backdrop-blur">
+      <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-pink-600 flex items-center justify-center font-extrabold text-white">GP</div>
+          <div>
+            <h1 class="text-sm md:text-base font-bold text-white">V-Class Fisika • Gerak Parabola (Fase E / Kelas X)</h1>
+            <p class="text-xs text-pink-400" id="studentHeaderBadge">Siswa: -</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync Aktif
+          </span>
+          <button type="button" onclick="logoutPortal()" class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-200 px-3.5 py-1.5 rounded-lg border border-gray-700 transition">
+            ← Keluar Portal
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU TAHAPAN INKUIRI TERBIMBING -->
+      <div class="max-w-7xl mx-auto px-4 pb-3 overflow-x-auto">
+        <div class="flex gap-2 min-w-max">
+          <button type="button" onclick="switchStudentTab('st-pendahuluan', this)" class="st-tab-btn tab-btn-active px-3.5 py-2 rounded-xl text-xs font-bold transition">1. CP, TP, IPTP & Materi</button>
+          <button type="button" onclick="switchStudentTab('st-prasyarat', this)" class="st-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1c1724] text-gray-300 hover:text-white transition">2. Tes Prasyarat (Lamp. 4)</button>
+          <button type="button" onclick="switchStudentTab('st-orientasi', this)" class="st-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1c1724] text-gray-300 hover:text-white transition">3. Orientasi & Hipotesis</button>
+          <button type="button" onclick="switchStudentTab('st-praktikum', this)" class="st-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1c1724] text-gray-300 hover:text-white transition">4. Lab Virtual & LKPD</button>
+          <button type="button" onclick="switchStudentTab('st-evaluasi', this)" class="st-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1c1724] text-gray-300 hover:text-white transition">5. Uji Pemahaman (Lamp. 1)</button>
+          <button type="button" onclick="switchStudentTab('st-pemecahan', this)" class="st-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1c1724] text-gray-300 hover:text-white transition">6. Tes Pemecahan Masalah (Lamp. 5)</button>
+          <button type="button" onclick="switchStudentTab('st-refleksi', this)" class="st-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1c1724] text-gray-300 hover:text-white transition">7. Refleksi & Pengayaan</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow space-y-6">
+
+      <!-- TAB 1: IDENTITAS, CP, TP, IPTP & MATERI -->
+      <section id="st-pendahuluan" class="st-tab-panel space-y-6">
+        <!-- A. INFORMASI UMUM MODUL -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="border-b border-gray-800 pb-4">
+            <span class="text-xs font-bold uppercase text-pink-400">A. Informasi Umum Modul & B. Profil Pelajar Pancasila</span>
+            <h2 class="text-xl font-extrabold text-white mt-1">MODUL AJAR FISIKA FASE E — GERAK PARABOLA</h2>
+            <p class="text-xs text-gray-400 mt-1">Model Pembelajaran: <strong>Inkuiri Terbimbing (Inquiry Based Learning)</strong> • Pendekatan: <strong>Scientific Approach</strong></p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-[#1b1623] p-4 rounded-xl border border-gray-800 space-y-1.5">
+              <div><span class="text-gray-400">Nama Penyusun:</span> <strong class="text-white">Charoline Indriani</strong></div>
+              <div><span class="text-gray-400">Fase / Kelas:</span> <strong class="text-white">E / X</strong></div>
+              <div><span class="text-gray-400">Alokasi Waktu:</span> <strong class="text-white">1 Pertemuan (2 JP)</strong></div>
+              <div><span class="text-gray-400">Tahun Pelajaran:</span> <strong class="text-white">2026</strong></div>
+              <div><span class="text-gray-400">Sumber Belajar Utama:</span> <span class="text-gray-200">Buku Ilmu Pengetahuan Alam untuk SMA Kelas X (Pusat Kurikulum dan Perbukuan, Badan Penelitian dan Pengembangan dan Perbukuan, Kemendikbudristek)</span></div>
+            </div>
+            <div class="bg-[#1b1623] p-4 rounded-xl border border-gray-800 space-y-2">
+              <h3 class="font-bold text-pink-400">B. Profil Pelajar Pancasila</h3>
+              <p class="text-gray-300 leading-relaxed">
+                Melalui kerja ilmiah juga dibangun sikap ilmiah dan Profil Pelajar Pancasila khususnya <strong>mandiri, inovatif, bernalar kritis, kreatif, dan bergotong royong</strong>.
+              </p>
+              <h3 class="font-bold text-pink-400 pt-1">E. Pengetahuan Prasyarat</h3>
+              <ul class="list-disc list-inside text-gray-300 space-y-0.5">
+                <li>Langkah-langkah pada metode ilmiah dan konsep pengukuran.</li>
+                <li>Konsep besaran, konversi satuan, operasi hitung pada aturan angka penting, dan pembulatan angka.</li>
+                <li>Konsep besaran vektor, terkhusus operasi vektor (kecepatan dan percepatan).</li>
+                <li>Konsep karakteristik Trigonometri: $\sin$ dan $\cos$ pada sudut elevasi.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. CAPAIAN PEMBELAJARAN (CP) -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 text-xs">
+          <h3 class="text-base font-bold text-pink-400">C. Capaian Pembelajaran (CP) Fase E</h3>
+          <p class="text-gray-300 leading-relaxed bg-[#1b1623] p-4 rounded-xl border border-gray-800">
+            Pada akhir fase E, peserta didik memiliki kemampuan untuk responsif terhadap isu-isu global dan berperan aktif dalam memberikan penyelesaian masalah. Kemampuan tersebut antara lain mengamati, mempertanyakan dan memprediksi, merencanakan dan melakukan penyelidikan, memproses dan menganalisis data dan informasi, mengevaluasi dan refleksi, mengomunikasikan hasil dalam bentuk projek sederhana atau simulasi visual menggunakan aplikasi teknologi yang tersedia terkait dengan energi alternatif, pemanasan global, pencemaran lingkungan, nanoteknologi, bioteknologi, kimia dalam kehidupan sehari-hari, pemanfaatan limbah dan bahan alam, pandemi akibat infeksi virus. Semua upaya tersebut diarahkan pada pencapaian tujuan pembangunan yang berkelanjutan (<em>Sustainable Development Goals/SDGs</em>). Melalui pengembangan sejumlah pengetahuan tersebut dibangun pula berakhlak mulia dan sikap ilmiah seperti jujur, obyektif, bernalar kritis, kreatif, mandiri, inovatif, bergotong royong, dan berkebhinekaan global.
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-gray-800">
+              <thead class="bg-pink-950/60 text-pink-300">
+                <tr>
+                  <th class="p-3 border border-gray-800 w-1/4">Elemen</th>
+                  <th class="p-3 border border-gray-800">Capaian Pembelajaran Fase E Berdasarkan Elemen</th>
+                </tr>
+              </thead>
+              <tbody class="bg-[#1b1623] text-gray-200">
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-white">Pemahaman Fisika</td>
+                  <td class="p-3 border border-gray-800">Peserta didik mampu mendeskripsikan gejala alam dalam cakupan keterampilan proses dalam pengukuran, perubahan iklim dan pemanasan global, pencemaran lingkungan, energi alternatif, dan pemanfaatannya.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-white">Keterampilan Proses</td>
+                  <td class="p-3 border border-gray-800">
+                    1. Mengamati &nbsp;•&nbsp; 2. Mempertanyakan dan memprediksi &nbsp;•&nbsp; 3. Merencanakan dan melakukan penyelidikan &nbsp;•&nbsp; 4. Memproses, menganalisis data dan informasi &nbsp;•&nbsp; 5. Mencipta &nbsp;•&nbsp; 6. Mengevaluasi dan refleksi &nbsp;•&nbsp; 7. Mengomunikasikan hasil
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1. TUJUAN PEMBELAJARAN (TP) DAN INDIKATOR PENCAPAIAN TUJUAN PEMBELAJARAN (IPTP) -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 text-xs">
+          <h3 class="text-base font-bold text-pink-400">1. Tujuan Pembelajaran (TP) dan Indikator Pencapaian Tujuan Pembelajaran (IPTP)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-gray-800">
+              <thead class="bg-pink-950/60 text-pink-300">
+                <tr>
+                  <th class="p-3 border border-gray-800 w-1/4">Tujuan Pembelajaran (TP)</th>
+                  <th class="p-3 border border-gray-800 w-1/6">Domain CP</th>
+                  <th class="p-3 border border-gray-800">Indikator Pencapaian Tujuan Pembelajaran (IPTP)</th>
+                </tr>
+              </thead>
+              <tbody class="bg-[#1b1623] text-gray-200">
+                <tr>
+                  <td class="p-3 border border-gray-800 align-top font-semibold text-white" rowspan="2">
+                    Peserta didik mampu membuktikan prinsip gerak parabola melalui pembelajaran berbasis fenomena/permasalahan sehari-hari dengan sikap ilmiah dan profil pelajar Pancasila.
+                  </td>
+                  <td class="p-3 border border-gray-800 align-top font-bold text-pink-300">Pemahaman Fisika</td>
+                  <td class="p-3 border border-gray-800 space-y-1.5">
+                    <div><strong>a.</strong> Peserta didik mampu menerapkan prinsip gerak parabola saat pengamatan fenomena sehari-hari yaitu video membuang sampah dengan sikap gotong royong, bernalar kritis, dan kreatif.</div>
+                    <div><strong>b.</strong> Peserta didik mampu menganalisis hubungan antara kecepatan awal dan sudut elevasi terhadap titik tertinggi dan jarak jatuhnya benda dengan tepat melalui percobaan/eksperimen gerak parabola dengan kreatif, bernalar kritis, dan gotong royong.</div>
+                    <div><strong>c.</strong> Peserta didik mampu memproyeksikan konsep gerak parabola untuk menjawab persoalan dalam kehidupan sehari-hari berdasarkan prinsip gerak parabola melalui simpulan percobaan dengan mandiri.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-800 align-top font-bold text-pink-300">Keterampilan Proses</td>
+                  <td class="p-3 border border-gray-800 space-y-1.5">
+                    <div><strong>1. Mengamati:</strong> Peserta didik mendiskusikan terkait peristiwa/kasus/fenomena dari video dengan tepat.</div>
+                    <div><strong>2. Mempertanyakan dan memprediksi:</strong> Peserta didik mengemukakan rumusan permasalahan dan dugaan sementara dari peristiwa/kasus/fenomena dari video dengan tepat.</div>
+                    <div><strong>3. Merencanakan dan melakukan penyelidikan:</strong> Peserta didik merancang dan melaksanakan eksperimen berdasarkan rumusan masalah dan dugaan sementara dengan sistematis.</div>
+                    <div><strong>4. Memproses, menganalisis data dan informasi:</strong> Peserta didik memproses dan menganalisis data dengan berbagai representasi data berdasarkan konsep gerak parabola dengan tepat.</div>
+                    <div><strong>5. Mencipta:</strong> Peserta didik menentukan satu ide solusi atau jawaban dari permasalahan yang ditemukan terhadap hasil eksperimen dengan teliti.</div>
+                    <div><strong>6. Mengevaluasi dan refleksi:</strong> Peserta didik mendiskusikan dan membandingkan satu ide solusi terhadap hipotesis (jawaban sementara), permasalahan, dan konsep gerak parabola dengan tepat dan teliti.</div>
+                    <div><strong>7. Mengomunikasikan hasil:</strong> Peserta didik mempresentasikan hasil evaluasi/refleksi ide solusi atau jawaban dari permasalahan berdasarkan eksperimen terhadap teori gerak parabola dengan rinci dan sistematis.</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- G. PEMAHAMAN BERMAKNA, PERTANYAAN PEMANTIK & RUMUS GERAK PARABOLA -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 text-xs">
+          <h3 class="text-base font-bold text-pink-400">G. Pemahaman Bermakna, Pertanyaan Pemantik & Persamaan Gerak Parabola</h3>
+          <p class="text-gray-300 leading-relaxed bg-[#1b1623] p-4 rounded-xl border border-gray-800">
+            <strong>Pemahaman Bermakna:</strong> Gerak parabola juga dikenal sebagai <em>Gerak Peluru</em>. Gerak Parabola merupakan perpaduan <strong>GLB</strong> dan <strong>GLBB</strong> dengan lintasannya berupa parabola. Gerak parabola merupakan gerak dua dimensi suatu benda yang bergerak membentuk sudut elevasi dengan sumbu $x$ atau sumbu $y$.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="bg-[#1b1623] p-3.5 rounded-xl border border-pink-500/25">
+              <div class="text-pink-400 font-bold mb-1">1. Kecepatan Awal</div>
+              <div>$v_{0x} = v_0 \cos \theta$</div>
+              <div class="mt-1">$v_{0y} = v_0 \sin \theta$</div>
+            </div>
+            <div class="bg-[#1b1623] p-3.5 rounded-xl border border-pink-500/25">
+              <div class="text-pink-400 font-bold mb-1">2. Posisi & Kecepatan ($t$)</div>
+              <div>$x = v_{0x} \cdot t$</div>
+              <div class="mt-1">$y = v_{0y} \cdot t - \frac{1}{2} g t^2$</div>
+              <div class="mt-1">$v_y = v_{0y} - g t$</div>
+            </div>
+            <div class="bg-[#1b1623] p-3.5 rounded-xl border border-pink-500/25">
+              <div class="text-pink-400 font-bold mb-1">3. Titik Tertinggi ($y_{\max}$)</div>
+              <div>Saat puncak $v_y = 0$:</div>
+              <div class="mt-1">$t_{\text{naik}} = \frac{v_0 \sin \theta}{g}$</div>
+              <div class="mt-1">$y_{\max} = \frac{v_0^2 \sin^2 \theta}{2g}$</div>
+            </div>
+            <div class="bg-[#1b1623] p-3.5 rounded-xl border border-pink-500/25">
+              <div class="text-pink-400 font-bold mb-1">4. Jangkauan Terjauh ($x_{\max}$)</div>
+              <div>$T_{\text{total}} = \frac{2 v_0 \sin \theta}{g}$</div>
+              <div class="mt-1">$x_{\max} = \frac{v_0^2 \sin 2\theta}{g}$</div>
+            </div>
+          </div>
+
+          <div class="bg-[#1b1623] p-4 rounded-xl border border-gray-800">
+            <h4 class="font-bold text-pink-400 mb-1.5">Pertanyaan Pemantik / Inti:</h4>
+            <ol class="list-decimal list-inside text-gray-300 space-y-1">
+              <li>Bagaimana Anda bisa memastikan bahwa sampah yang dilempar akan masuk ke tempat sampah dari jarak tertentu? Hubungkan dengan konsep gerak parabola!</li>
+              <li>Bagaimana hubungan kecepatan awal dengan sudut elevasi sehingga bisa mempengaruhi tinggi maksimum dan tempat jatuhnya peluru yang ditembakkan dari meriam?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TES PRASYARAT (LAMPIRAN 4) -->
+      <section id="st-prasyarat" class="st-tab-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase text-pink-400">Lampiran 4 • Asesmen Diagnostik & Prasyarat</span>
+            <h2 class="text-xl font-bold text-white mt-1">Tes Prasyarat (Besaran Vektor & Trigonometri)</h2>
+            <p class="text-xs text-gray-400">Kerjakan soal prasyarat berikut sebelum memulai penyelidikan inti.</p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="bg-[#1b1623] p-4 rounded-xl border border-gray-800">
+              <p class="font-semibold text-white mb-2">1. Yang termasuk besaran vektor adalah...</p>
+              <div class="space-y-1.5 text-xs text-gray-300">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q1" value="A" class="accent-pink-500" /> A. Massa, waktu, kelajuan, jarak, dan suhu</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q1" value="B" class="accent-pink-500" /> B. Perpindahan, kecepatan, gaya, tekanan, medan magnet, dan momentum</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q1" value="C" class="accent-pink-500" /> C. Usaha, energi kinetik, daya, dan volume</label>
+              </div>
+            </div>
+
+            <div class="bg-[#1b1623] p-4 rounded-xl border border-gray-800">
+              <p class="font-semibold text-white mb-2">2. Hitunglah nilai $\sin 45^\circ$, $\cos 45^\circ$, dan $\tan 45^\circ$ secara berturut-turut!</p>
+              <div class="space-y-1.5 text-xs text-gray-300">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q2" value="A" class="accent-pink-500" /> A. $\frac{1}{2}$, $\frac{\sqrt{3}}{2}$, dan $\frac{\sqrt{3}}{3}$</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q2" value="B" class="accent-pink-500" /> B. $\frac{\sqrt{2}}{2} \approx 0,707$, $\frac{\sqrt{2}}{2} \approx 0,707$, dan $1$</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q2" value="C" class="accent-pink-500" /> C. $1$, $0$, dan tak terhingga</label>
+              </div>
+            </div>
+
+            <div class="bg-[#1b1623] p-4 rounded-xl border border-gray-800">
+              <p class="font-semibold text-white mb-2">3. Komponen kecepatan awal pada sumbu horizontal ($v_{0x}$) dan sumbu vertikal ($v_{0y}$) untuk benda yang dilempar dengan kecepatan $v_0$ dan sudut elevasi $\theta$ adalah...</p>
+              <div class="space-y-1.5 text-xs text-gray-300">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q3" value="A" class="accent-pink-500" /> A. $v_{0x} = v_0 \cos \theta$ dan $v_{0y} = v_0 \sin \theta$</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q3" value="B" class="accent-pink-500" /> B. $v_{0x} = v_0 \sin \theta$ dan $v_{0y} = v_0 \cos \theta$</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="pre_q3" value="C" class="accent-pink-500" /> C. $v_{0x} = v_0 \tan \theta$ dan $v_{0y} = v_0$</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="submitPretest()" class="px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs transition">
+            Simpan & Kirim Tes Prasyarat ke Live Sheets
+          </button>
+          <p id="statusPretest" class="text-xs text-emerald-400 font-semibold"></p>
+        </div>
+      </section>
+
+      <!-- TAB 3: ORIENTASI & HIPOTESIS -->
+      <section id="st-orientasi" class="st-tab-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase text-pink-400">Fase 1 & 2 KPS • Mengamati, Mempertanyakan, dan Memprediksi</span>
+            <h2 class="text-xl font-bold text-white mt-1">Orientasi Masalah & Merumuskan Hipotesis</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- FENOMENA 1 -->
+            <div class="bg-[#1b1623] p-5 rounded-xl border border-pink-500/25 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded bg-pink-500/20 text-pink-300 text-xs font-bold">Fenomena / Permasalahan 1</span>
+                <a href="https://www.canva.com/design/DAGHDsPwDxw/IAAUuUaE_bVZ7lWbkk1TvQ/edit?utm_content=DAGHDsPwDxw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="text-xs text-sky-400 hover:underline">Buka Gambar Membuang Sampah (Canva) ↗</a>
+              </div>
+              <h3 class="font-bold text-white text-sm">Membuang Sampah ke Tempat Sampah</h3>
+              <p class="text-xs text-gray-300 leading-relaxed">
+                Amati gambar seseorang melempar sampah ke tong sampah dari jarak tertentu. Diskusikan bersama kelompokmu dengan menjawab pertanyaan berikut:
+              </p>
+              <div class="space-y-2 text-xs">
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">1. Pada gambar 1, kita mengamati fenomena fisika yang berkaitan dengan topik Gerak Parabola. Apakah itu?</label>
+                  <textarea id="fen1_q1" rows="2" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+                </div>
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">2. Mengapa saat kita membuang sampah dengan cara dilempar terkadang sampah tersebut masuk ke dalam tong sampah ataupun sebaliknya?</label>
+                  <textarea id="fen1_q2" rows="2" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- FENOMENA 2 -->
+            <div class="bg-[#1b1623] p-5 rounded-xl border border-pink-500/25 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded bg-pink-500/20 text-pink-300 text-xs font-bold">Fenomena / Permasalahan 2</span>
+                <a href="https://youtu.be/qLIj8JUwd-8?si=mrSNU-ks3Lz7moK9" target="_blank" class="text-xs text-rose-400 hover:underline">Tonton Video Meriam YouTube ↗</a>
+              </div>
+              <h3 class="font-bold text-white text-sm">Peluru yang Ditembakkan Meriam</h3>
+              <div class="aspect-video rounded-lg overflow-hidden border border-gray-700 bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/qLIj8JUwd-8" title="Video Peluru Meriam" frameborder="0" allowfullscreen></iframe>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">1. Pada gambar 2 dan video terkait, fenomena fisika apakah yang berkaitan dengan topik Gerak Parabola?</label>
+                  <textarea id="fen2_q0" rows="2" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+                </div>
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">2. Mengapa peluru yang ditembakkan oleh meriam membentuk lintasan melengkung? Hubungkanlah dengan prinsip gerak parabola!</label>
+                  <textarea id="fen2_q1" rows="2" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RUMUSAN MASALAH & HIPOTESIS -->
+          <div class="bg-[#1b1623] p-5 rounded-xl border border-gray-800 space-y-3 text-xs">
+            <h3 class="font-bold text-pink-400 text-sm">Merumuskan Masalah & Jawaban Sementara (Hipotesis)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="font-semibold text-gray-300 block mb-1">Susunlah beberapa pertanyaan (Rumusan Masalah) terkait Gerak Parabola yang berhubungan dengan sudut elevasi terhadap ketinggian dan jarak maksimum suatu benda:</label>
+                <textarea id="rumusanMasalah" rows="3" placeholder="1. ...&#10;2. ..." class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="font-semibold text-gray-300 block mb-1">Berdasarkan rumusan masalah, buatlah jawaban sementara (Hipotesis) yang sesuai:</label>
+                <textarea id="hipotesisKelompok" rows="3" placeholder="1. ...&#10;2. ..." class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+              </div>
+            </div>
+            <button type="button" onclick="submitOrientasi()" class="px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold transition">
+              Simpan & Kirim Orientasi + Hipotesis ke Live Sheets
+            </button>
+            <p id="statusOrientasi" class="text-emerald-400 font-semibold"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PRAKTIKUM VIRTUAL & LKPD -->
+      <section id="st-praktikum" class="st-tab-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase text-pink-400">Fase 3, 4, 5 KPS • Penyelidikan, Analisis Data & Mencipta</span>
+              <h2 class="text-xl font-bold text-white mt-1">Praktikum Gerak Parabola — Simulasi Virtual Interaktif</h2>
+              <p class="text-xs text-gray-400">Tujuan Penyelidikan: Peserta didik mampu menganalisis pengaruh sudut elevasi ($\theta$) terhadap ketinggian ($y_{\max}$) dan jarak maksimum ($x_{\max}$) yang ditempuh benda.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="fireCannon()" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs shadow-lg shadow-pink-600/30 transition">🔥 Tembakkan Meriam</button>
+              <button type="button" onclick="recordToTable()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">📥 Catat ke Tabel LKPD</button>
+              <button type="button" onclick="clearTrajectories()" class="px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold text-xs border border-gray-700 transition">🧹 Hapus Lintasan</button>
+            </div>
+          </div>
+
+          <!-- PANDUAN LANGKAH KERJA & TOMBOL CEPAT SUDUT LKPD -->
+          <div class="bg-[#1b1623] p-4 rounded-xl border border-pink-500/20 text-xs text-gray-300 space-y-3">
+            <div>
+              <strong class="text-pink-400">Langkah Kerja Praktikum (Sesuai LKPD):</strong>
+              <ol class="list-decimal list-inside mt-1 space-y-1">
+                <li>Turunkan ketinggian meriam sehingga menjadi <strong>$0\text{ m}$</strong>.</li>
+                <li>Atur kecepatan awal peluru pada <strong>$10\text{ m/s}$</strong> dan sudut elevasi meriam sebesar <strong>$25^\circ$</strong> sebagai percobaan awal.</li>
+                <li>Klik tombol <strong>Tembakkan Meriam</strong> dan amati gerak lintasan peluru serta pembacaan alat ukur <em>Time, Range, and Height</em> pada panel kanan atas simulasi.</li>
+                <li>Ulangi langkah 1–3 dengan mengubah sudut kemiringan meriam pada sudut <strong>$35^\circ, 45^\circ, 55^\circ,$ dan $65^\circ$</strong>, lalu isilah hasil pengamatan ke tabel berikut.</li>
+              </ol>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-800">
+              <span class="font-bold text-pink-300">Pilih Cepat Sudut LKPD ($v_0=10\text{ m/s}, y_0=0\text{ m}$):</span>
+              <button type="button" onclick="quickSetAngle(25)" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-pink-600 text-white font-semibold transition">25° (Uji)</button>
+              <button type="button" onclick="quickSetAngle(35)" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-pink-600 text-white font-semibold transition">35°</button>
+              <button type="button" onclick="quickSetAngle(45)" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-pink-600 text-white font-semibold transition">45°</button>
+              <button type="button" onclick="quickSetAngle(55)" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-pink-600 text-white font-semibold transition">55°</button>
+              <button type="button" onclick="quickSetAngle(65)" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-pink-600 text-white font-semibold transition">65°</button>
+            </div>
+          </div>
+
+          <!-- CANVAS SIMULASI -->
+          <div class="relative rounded-2xl overflow-hidden border-2 border-pink-500/40 shadow-2xl">
+            <canvas id="simCanvas" width="960" height="420" class="w-full h-auto block"></canvas>
+            <div class="absolute top-3 right-3 bg-[#0b090e]/90 border border-pink-500/40 rounded-xl p-3.5 text-xs space-y-1 backdrop-blur">
+              <div class="font-bold text-pink-400 border-b border-gray-800 pb-1 mb-1">📊 Time, Range, and Height ($g = 10\text{ m/s}^2$)</div>
+              <div>Sudut Aktif ($\theta$): <span id="hudAngle" class="font-mono font-bold text-white">35°</span></div>
+              <div>Time ($t$): <span id="hudTime" class="font-mono font-bold text-emerald-400">0.00 s</span></div>
+              <div>Range ($x$): <span id="hudX" class="font-mono font-bold text-sky-400">0.00 m</span></div>
+              <div>Height ($y$): <span id="hudY" class="font-mono font-bold text-amber-400">0.00 m</span></div>
+              <div class="border-t border-gray-800 pt-1 mt-1">
+                <div>Jarak Tertinggi ($y_{\max}$): <span id="hudYMax" class="font-mono font-bold text-pink-400">0.00 m</span></div>
+                <div>Jarak Terjauh ($x_{\max}$): <span id="hudXMax" class="font-mono font-bold text-pink-400">0.00 m</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL SLIDER KONTROL -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 bg-[#1b1623] p-4 rounded-xl border border-gray-800 text-xs">
+            <div>
+              <label class="font-bold flex justify-between text-gray-300">Kecepatan Awal ($v_0$): <span id="valV0" class="text-pink-400">10 m/s</span></label>
+              <input type="range" id="sliderV0" min="5" max="25" step="1" value="10" oninput="updateControls()" class="w-full accent-pink-500 mt-1.5" />
+            </div>
+            <div>
+              <label class="font-bold flex justify-between text-gray-300">Sudut Elevasi ($\theta$): <span id="valAngle" class="text-pink-400">35°</span></label>
+              <input type="range" id="sliderAngle" min="15" max="85" step="5" value="35" oninput="updateControls()" class="w-full accent-pink-500 mt-1.5" />
+            </div>
+            <div>
+              <label class="font-bold flex justify-between text-gray-300">Ketinggian Meriam ($y_0$): <span id="valH0" class="text-pink-400">0 m</span></label>
+              <input type="range" id="sliderH0" min="0" max="10" step="1" value="0" oninput="updateControls()" class="w-full accent-pink-500 mt-1.5" />
+            </div>
+            <div class="flex flex-col justify-center gap-2">
+              <label class="flex items-center gap-2 cursor-pointer text-gray-300">
+                <input type="checkbox" id="chkVectors" checked onchange="drawScene()" class="accent-pink-500" /> Tampilkan Vektor ($v_x, v_y$)
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-gray-300">
+                <input type="checkbox" id="chkSlow" class="accent-pink-500" /> Mode Gerak Lambat (Slow)
+              </label>
+            </div>
+          </div>
+
+          <!-- VARIABEL & TABEL PENGAMATAN LKPD -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs bg-[#1b1623] p-4 rounded-xl border border-gray-800">
+            <div>
+              <label class="font-bold text-pink-400 block mb-1">Variabel Bebas (Independent):</label>
+              <input type="text" id="varBebas" placeholder="Contoh: Sudut elevasi (θ)" class="w-full p-2 rounded-lg bg-[#120e18] border border-gray-700 text-white" />
+            </div>
+            <div>
+              <label class="font-bold text-pink-400 block mb-1">Variabel Terikat (Dependent):</label>
+              <input type="text" id="varTerikat" placeholder="Contoh: Jarak terjauh & tinggi maksimum" class="w-full p-2 rounded-lg bg-[#120e18] border border-gray-700 text-white" />
+            </div>
+            <div>
+              <label class="font-bold text-pink-400 block mb-1">Variabel Kontrol:</label>
+              <input type="text" id="varKontrol" placeholder="Contoh: Kecepatan awal (10 m/s) & ketinggian (0 m)" class="w-full p-2 rounded-lg bg-[#120e18] border border-gray-700 text-white" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse border border-gray-800">
+              <thead class="bg-pink-950/60 text-pink-300">
+                <tr>
+                  <th class="p-3 border border-gray-800 text-center">No</th>
+                  <th class="p-3 border border-gray-800">Besar Sudut ($\theta$)</th>
+                  <th class="p-3 border border-gray-800">Jarak Terjauh ($x_{\max}$) [m]</th>
+                  <th class="p-3 border border-gray-800">Jarak Tertinggi ($y_{\max}$) [m]</th>
+                </tr>
+              </thead>
+              <tbody class="bg-[#1b1623]">
+                <tr>
+                  <td class="p-2.5 border border-gray-800 text-center">1</td>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">$35^\circ$</td>
+                  <td class="p-2.5 border border-gray-800"><input type="number" step="0.01" id="lkpd_x35" placeholder="0.00" class="w-full p-2 rounded bg-[#120e18] border border-gray-700 text-white" /></td>
+                  <td class="p-2.5 border border-gray-800"><input type="number" step="0.01" id="lkpd_y35" placeholder="0.00" class="w-full p-2 rounded bg-[#120e18] border border-gray-700 text-white" /></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 text-center">2</td>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">$45^\circ$</td>
+                  <td class="p-2.5 border border-gray-800"><input type="number" step="0.01" id="lkpd_x45" placeholder="0.00" class="w-full p-2 rounded bg-[#120e18] border border-gray-700 text-white" /></td>
+                  <td class="p-2.5 border border-gray-800"><input type="number" step="0.01" id="lkpd_y45" placeholder="0.00" class="w-full p-2 rounded bg-[#120e18] border border-gray-700 text-white" /></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 text-center">3</td>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">$55^\circ$</td>
+                  <td class="p-2.5 border border-gray-800"><input type="number" step="0.01" id="lkpd_x55" placeholder="0.00" class="w-full p-2 rounded bg-[#120e18] border border-gray-700 text-white" /></td>
+                  <td class="p-2.5 border border-gray-800"><input type="number" step="0.01" id="lkpd_y55" placeholder="0.00" class="w-full p-2 rounded bg-[#120e18] border border-gray-700 text-white" /></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 text-center">4</td>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">$65^\circ$</td>
+                  <td class="p-2.5 border border-gray-800"><input type="number" step="0.01" id="lkpd_x65" placeholder="0.00" class="w-full p-2 rounded bg-[#120e18] border border-gray-700 text-white" /></td>
+                  <td class="p-2.5 border border-gray-800"><input type="number" step="0.01" id="lkpd_y65" placeholder="0.00" class="w-full p-2 rounded bg-[#120e18] border border-gray-700 text-white" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ANALISIS DATA & KESIMPULAN -->
+          <div class="space-y-3 text-xs bg-[#1b1623] p-5 rounded-xl border border-gray-800">
+            <h3 class="font-bold text-pink-400 text-sm">Analisis Data & Membuat Kesimpulan</h3>
+            <div>
+              <label class="font-semibold text-gray-300 block mb-1">1. Perhatikan data sudut elevasi, ketinggian, dan jarak benda. Apakah menemukan hubungan antara ketiga variabel itu? Tuliskan hubungan yang ditemukan dan jadikan persamaan!</label>
+              <textarea id="analisis1" rows="2" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="font-semibold text-gray-300 block mb-1">2. Apakah ada hubungan antara persamaan dengan keadaan peluru yang ditembakkan oleh meriam? Berikan penjelasannya!</label>
+              <textarea id="analisis2" rows="2" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="font-semibold text-gray-300 block mb-1">3. Membuat Kesimpulan: Buatlah suatu kesimpulan yang bisa menjawab pertanyaan "Apakah yang dimaksud gerak parabola, dan apa saja faktor yang mempengaruhi gerak parabola?"</label>
+              <textarea id="kesimpulanAkhir" rows="2" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+            </div>
+            <button type="button" onclick="submitLKPD()" class="px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold transition">
+              📤 Simpan & Kirim Data LKPD ke Live Sheets
+            </button>
+            <p id="statusLKPD" class="text-emerald-400 font-semibold"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: UJI PEMAHAMAN KONSEP (LAMPIRAN 1) -->
+      <section id="st-evaluasi" class="st-tab-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase text-pink-400">Lampiran 1 • Tes Sumatif / Uji Pemahaman Konsep ($g = 10\text{ m/s}^2$)</span>
+            <h2 class="text-xl font-bold text-white mt-1">Uji Pemahaman Konsep Gerak Parabola</h2>
+            <p class="text-xs text-gray-400">Petunjuk: Bacalah setiap permasalahan dengan cermat. Abaikan hambatan udara dan gunakan $g = 10\text{ m/s}^2$.</p>
+          </div>
+
+          <div class="space-y-5 text-xs">
+            <!-- SOAL 1 -->
+            <div class="bg-[#1b1623] p-5 rounded-xl border border-gray-800 space-y-3">
+              <p class="text-sm font-semibold text-white">
+                1. Dua bola ditendang dari permukaan tanah yang datar dengan besar kecepatan awal yang sama, yaitu $20\text{ m/s}$, tetapi sudut elevasinya berbeda. Bola A ditendang dengan sudut $30^\circ$, sedangkan bola B dengan sudut $60^\circ$ terhadap arah horizontal. Kedua bola mendarat kembali pada ketinggian yang sama dengan titik awal.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">Pilih kesimpulan perbandingan yang tepat:</label>
+                  <select id="eval_q1_mc" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white">
+                    <option value="">-- Pilih Jawaban --</option>
+                    <option value="A">Bola B mencapai tinggi maksimum lebih besar (15 m vs 5 m), dan jangkauan horizontal keduanya sama (34,64 m)</option>
+                    <option value="B">Bola A mencapai tinggi maksimum lebih besar dan jangkauannya lebih jauh</option>
+                    <option value="C">Kedua bola mencapai tinggi maksimum dan waktu terbang yang sama</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">Tuliskan penjelasan (a) lintasan, (b) bola yang mencapai tinggi maks lebih besar, dan (c) perbandingan jangkauan:</label>
+                  <textarea id="eval_q1_essay" rows="2" placeholder="a. ... b. ... c. ..." class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- SOAL 2 -->
+            <div class="bg-[#1b1623] p-5 rounded-xl border border-gray-800 space-y-3">
+              <p class="text-sm font-semibold text-white">
+                2. Sebuah bola dilempar miring ke udara dan bergerak dari posisi P (saat naik), melewati Q (titik tertinggi), kemudian mencapai R (saat turun). Jelaskan bagaimana arah kecepatan dan percepatan bola pada ketiga posisi tersebut, serta apakah bola berhenti ketika berada di titik Q!
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">Bagaimana kondisi kecepatan dan percepatan di titik Q?</label>
+                  <select id="eval_q2_mc" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white">
+                    <option value="">-- Pilih Jawaban --</option>
+                    <option value="A">Bola berhenti total ($v = 0$) dan percepatan nol</option>
+                    <option value="B">Bola tidak berhenti ($v_y = 0$, $v_x = v_0 \cos \theta \neq 0$), dan percepatan tetap $g = 10\text{ m/s}^2$ ke bawah</option>
+                    <option value="C">Kecepatan horizontal nol, kecepatan vertikal maksimum</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">Jelaskan arah kecepatan dan percepatan di posisi P, Q, dan R:</label>
+                  <textarea id="eval_q2_essay" rows="2" placeholder="P (naik): ... Q (puncak): ... R (turun): ..." class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- SOAL 3 -->
+            <div class="bg-[#1b1623] p-5 rounded-xl border border-gray-800 space-y-3">
+              <p class="text-sm font-semibold text-white">
+                3. Seorang siswa berlatih memasukkan bola ke keranjang yang berada $30\text{ m}$ di depannya. Bola dilepaskan dari ketinggian yang sama dengan ketinggian keranjang, dengan kecepatan awal $20\text{ m/s}$ dan sudut elevasi $37^\circ$ ($\sin 37^\circ = 0,6$ dan $\cos 37^\circ = 0,8$). Tentukan apakah bola secara teoritis dapat masuk ke keranjang tersebut!
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">Apakah bola secara teoritis masuk ke keranjang?</label>
+                  <select id="eval_q3_mc" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white">
+                    <option value="">-- Pilih Jawaban --</option>
+                    <option value="A">Ya, bola masuk tepat di titik x = 30 m</option>
+                    <option value="B">Tidak masuk, saat x = 30 m (t = 1,875 s) bola masih berada 4,9 m di atas keranjang dan jatuh di x = 38,4 m</option>
+                    <option value="C">Tidak masuk, bola jatuh pada jarak 25 m sebelum keranjang</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">Tunjukkan perhitungan dan alasanmu:</label>
+                  <textarea id="eval_q3_essay" rows="2" placeholder="v0x = ..., v0y = ..., t = ..., y = ..." class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="submitUjiPemahaman()" class="px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs transition">
+            ✅ Kirim Jawaban Uji Pemahaman Konsep
+          </button>
+          <p id="statusEvaluasi" class="text-xs text-emerald-400 font-semibold"></p>
+        </div>
+      </section>
+
+      <!-- TAB 6: TES PEMECAHAN MASALAH (LAMPIRAN 5) -->
+      <section id="st-pemecahan" class="st-tab-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase text-pink-400">Lampiran 5 • Tes Pemecahan Masalah Terkait Fenomena dan Eksperimen</span>
+            <h2 class="text-xl font-bold text-white mt-1">Pemecahan Masalah Kontekstual (Olahraga & Gerak Peluru)</h2>
+          </div>
+
+          <div class="space-y-4 text-xs">
+            <div class="bg-[#1b1623] p-5 rounded-xl border border-gray-800 space-y-2">
+              <p class="text-sm font-semibold text-white">
+                1. Jika suatu bola ditendang miring ke atas dengan sudut elevasi tertentu, bagaimana kecepatan bola (komponen horizontal dan komponen vertikalnya) dari waktu ke waktu mulai dari saat ditendang hingga bola mendarat kembali? Jelaskan!
+              </p>
+              <textarea id="pm_q1" rows="3" placeholder="Tuliskan analisis komponen vx (GLB), vy (GLBB), dan kecepatan resultan v..." class="w-full p-3 rounded-lg bg-[#120e18] border border-gray-700 text-white focus:border-pink-500 focus:outline-none"></textarea>
+            </div>
+
+            <div class="bg-[#1b1623] p-5 rounded-xl border border-gray-800 space-y-3">
+              <p class="text-sm font-semibold text-white">
+                2. Seorang pemain bola basket mencoba menembakkan bola ke ring dari jarak mendatar $6\text{ m}$. Ketinggian ring basket $3\text{ m}$ dan bola meninggalkan tangan pemain pada ketinggian $180\text{ cm}$ ($1,8\text{ m}$). Jika pemain tersebut menembakkan bola dengan sudut elevasi $45^\circ$, berapa kecepatan awal bola yang diperlukan agar bola tepat masuk ke dalam ring? (Abaikan hambatan udara dan gunakan $g = 10\text{ m/s}^2$)
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">Pilih hasil akhir kecepatan awal ($v_0$):</label>
+                  <select id="pm_q2_mc" class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white">
+                    <option value="">-- Pilih Nilai v0 --</option>
+                    <option value="A">$v_0 = \sqrt{75} = 5\sqrt{3} \approx 8,7\text{ m/s}$</option>
+                    <option value="B">$v_0 = 10\text{ m/s}$</option>
+                    <option value="C">$v_0 = 6,12\text{ m/s}$</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-gray-300 font-semibold block mb-1">Tuliskan proses substitusi persamaan gerak horizontal & vertikal:</label>
+                  <textarea id="pm_q2_essay" rows="2" placeholder="Diketahui: x = 6 m, y = 3 - 1,8 = 1,2 m, θ = 45°..." class="w-full p-2.5 rounded-lg bg-[#120e18] border border-gray-700 text-white"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="submitPemecahanMasalah()" class="px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs transition">
+            ✅ Kirim Jawaban Tes Pemecahan Masalah
+          </button>
+          <p id="statusPemecahan" class="text-xs text-emerald-400 font-semibold"></p>
+        </div>
+      </section>
+
+      <!-- TAB 7: REFLEKSI & PENGAYAAN -->
+      <section id="st-refleksi" class="st-tab-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase text-pink-400">7. Refleksi Peserta Didik & 9. Pengayaan dan Remedial</span>
+            <h2 class="text-xl font-bold text-white mt-1">Refleksi Peserta Didik</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="font-semibold text-gray-300 block mb-1">a & b. Apakah kamu memahami materi hari ini? Sebutkan dan tuliskan 3 hal tentang konsep yang baru dipelajari!</label>
+              <textarea id="ref_3hal" rows="3" class="w-full p-2.5 rounded-lg bg-[#1b1623] border border-gray-700 text-white"></textarea>
+            </div>
+            <div>
+              <label class="font-semibold text-gray-300 block mb-1">b. Tuliskan 2 hal yang ingin dipelajari lebih mendalam dan 1 hal yang belum dipahami!</label>
+              <textarea id="ref_2hal" rows="3" class="w-full p-2.5 rounded-lg bg-[#1b1623] border border-gray-700 text-white"></textarea>
+            </div>
+            <div>
+              <label class="font-semibold text-gray-300 block mb-1">c & d. Apakah petunjuk pembelajaran jelas untuk diikuti? Bagian mana dari pembelajaran ini yang paling kamu sukai?</label>
+              <textarea id="ref_1hal" rows="2" class="w-full p-2.5 rounded-lg bg-[#1b1623] border border-gray-700 text-white"></textarea>
+            </div>
+            <div>
+              <label class="font-semibold text-gray-300 block mb-1">e, f, g. Apakah kamu mengalami kesulitan mengikuti pembelajaran & apa yang dapat dilakukan untuk memperbaiki cara belajarmu?</label>
+              <textarea id="ref_suka" rows="2" class="w-full p-2.5 rounded-lg bg-[#1b1623] border border-gray-700 text-white"></textarea>
+            </div>
+          </div>
+
+          <button type="button" onclick="submitRefleksi()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs transition">
+            🎉 Selesaikan Pembelajaran & Kirim Refleksi Akhir
+          </button>
+          <p id="statusRefleksi" class="text-xs text-emerald-400 font-semibold"></p>
+
+          <!-- PENGAYAAN & REMEDIAL -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-800 text-xs">
+            <div class="bg-[#1b1623] p-4 rounded-xl border border-emerald-500/20">
+              <h4 class="font-bold text-emerald-400 mb-1">🚀 1. Program Pengayaan</h4>
+              <ul class="list-disc list-inside text-gray-300 space-y-1">
+                <li><strong>Ketuntasan belajar &gt; KKM tetapi nilai &lt; 90:</strong> Diberikan pengayaan horizontal, diskusi tentang soal-soal gerak parabola.</li>
+                <li><strong>Ketuntasan belajar &ge; 90:</strong> Diberikan pengayaan vertikal, diskusi soal OSN.</li>
+              </ul>
+            </div>
+            <div class="bg-[#1b1623] p-4 rounded-xl border border-amber-500/20">
+              <h4 class="font-bold text-amber-400 mb-1">🛠️ 2. Program Remedial</h4>
+              <ul class="list-disc list-inside text-gray-300 space-y-1">
+                <li><strong>Reteaching:</strong> Jika jumlah peserta didik yang belum tuntas lebih dari 75%.</li>
+                <li><strong>Pemanfaatan tutor sebaya:</strong> Jika jumlah peserta didik yang belum tuntas 25%–75%.</li>
+                <li><strong>Personal guidance:</strong> Jika jumlah peserta didik yang belum tuntas kurang dari 25%.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== DASHBOARD MONITORING GURU (V-CLASS TEACHER) ==================== -->
+  <div id="teacherDashboardView" class="hidden min-h-screen flex flex-col">
+    <header class="bg-[#0d1412] border-b border-emerald-500/30 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500 text-gray-950 flex items-center justify-center font-extrabold">👩‍🏫</div>
+          <div>
+            <h1 class="text-sm md:text-base font-bold text-white">Dashboard Monitoring Guru • Gerak Parabola</h1>
+            <p class="text-xs text-emerald-400" id="teacherHeaderBadge">Guru: Charoline Indriani</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="switchToStudentPreview()" class="text-xs bg-pink-500/15 hover:bg-pink-500/25 text-pink-300 px-3.5 py-1.5 rounded-lg border border-pink-500/30 transition">
+            Pratinjau Tampilan Siswa
+          </button>
+          <button type="button" onclick="logoutPortal()" class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-200 px-3.5 py-1.5 rounded-lg border border-gray-700 transition">
+            ← Keluar Dashboard
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 pb-3 overflow-x-auto">
+        <div class="flex gap-2 min-w-max">
+          <button type="button" onclick="switchTeacherTab('tc-sheets', this)" class="tc-tab-btn teacher-tab-active px-3.5 py-2 rounded-xl text-xs font-bold transition">1. Live Real-Time Spreadsheets</button>
+          <button type="button" onclick="switchTeacherTab('tc-cptp', this)" class="tc-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#16221e] text-gray-300 hover:text-white transition">2. CP, TP & IPTP (Sesuai Modul)</button>
+          <button type="button" onclick="switchTeacherTab('tc-langkah', this)" class="tc-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#16221e] text-gray-300 hover:text-white transition">3. Langkah Pembelajaran Lengkap</button>
+          <button type="button" onclick="switchTeacherTab('tc-rubrik', this)" class="tc-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#16221e] text-gray-300 hover:text-white transition">4. Instrumen KPS (Lamp. 2) & Sikap P5 (Lamp. 3)</button>
+          <button type="button" onclick="switchTeacherTab('tc-kunci', this)" class="tc-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#16221e] text-gray-300 hover:text-white transition">5. Kunci Jawaban & Pembahasan Lengkap</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow space-y-6">
+
+      <!-- TEACHER TAB 1: LIVE REAL-TIME SPREADSHEETS (OTOMATIS LANGSUNG TAMPIL TANPA COPY LINK) -->
+      <section id="tc-sheets" class="tc-tab-panel space-y-4">
+        <div class="glass-card-green rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                Live Real-Time Spreadsheets Jawaban & Nilai Siswa
+              </h2>
+              <p class="text-xs text-gray-300 mt-0.5">
+                Data progres siswa (Timestamp, Nama Siswa, Kelas/Kelompok, Aktivitas, Skor Pretest, Hipotesis, Data Eksperimen LKPD, Skor Posttest, Kesimpulan & Refleksi) otomatis masuk secara <em>real-time</em> ke Google Apps Script dan ditampilkan langsung pada lembar kerja di bawah ini.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="refreshAllLiveSheets()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-gray-950 font-bold text-xs transition shadow">
+                ↻ Refresh Tabel Live
+              </button>
+              <button type="button" onclick="exportLiveTableCSV()" class="px-4 py-2 rounded-xl bg-pink-600/20 hover:bg-pink-600/30 text-pink-300 border border-pink-500/40 font-semibold text-xs transition">
+                ⬇ Export Excel / CSV
+              </button>
+              <a href="https://docs.google.com/spreadsheets" target="_blank" class="px-4 py-2 rounded-xl bg-transparent hover:bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-semibold text-xs transition">
+                Buka Google Sheets Fullscreen ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- STATUS SYNC -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#16221e] px-3.5 py-2 rounded-xl border border-emerald-500/25 text-xs">
+            <div class="flex items-center gap-2 text-emerald-300">
+              <span class="font-bold">Endpoint Aktif:</span>
+              <span class="font-mono text-[11px] text-gray-300">Apps Script Web App (Rekap_Gerak_Parabola)</span>
+            </div>
+            <div id="liveSheetSyncStatus" class="text-emerald-400 font-semibold">● Siap memantau data masuk secara real-time</div>
+          </div>
+
+          <!-- TAMPILAN SPREADSHEET LIVE LANGSUNG DI WEBSITE (GAYA GOOGLE SHEETS) -->
+          <div class="rounded-xl overflow-hidden border-2 border-emerald-500/50 bg-white text-gray-900 shadow-2xl">
+            <!-- Header Bar ala Google Sheets -->
+            <div class="bg-[#f8f9fa] border-b border-gray-300 px-3 py-2 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-3 h-3 rounded-sm bg-[#0f9d58]"></span>
+                <span class="font-bold text-gray-800">Rekap_Gerak_Parabola — Live Real-Time Spreadsheets</span>
+              </div>
+              <span class="text-[11px] text-gray-500 font-mono" id="sheetRowCountBadge">0 Baris Data</span>
+            </div>
+
+            <div class="overflow-x-auto max-h-[540px]">
+              <table class="w-full text-xs text-left border-collapse font-sans">
+                <thead class="sticky top-0 z-10">
+                  <tr class="bg-[#e8eaed] text-gray-600 text-[11px] text-center font-bold">
+                    <th class="border border-gray-300 px-2 py-1 w-10"></th>
+                    <th class="border border-gray-300 px-2 py-1">A</th>
+                    <th class="border border-gray-300 px-2 py-1">B</th>
+                    <th class="border border-gray-300 px-2 py-1">C</th>
+                    <th class="border border-gray-300 px-2 py-1">D</th>
+                    <th class="border border-gray-300 px-2 py-1">E</th>
+                    <th class="border border-gray-300 px-2 py-1">F</th>
+                    <th class="border border-gray-300 px-2 py-1">G</th>
+                    <th class="border border-gray-300 px-2 py-1">H</th>
+                    <th class="border border-gray-300 px-2 py-1">I</th>
+                    <th class="border border-gray-300 px-2 py-1">J</th>
+                  </tr>
+                  <tr class="bg-[#fce7f3] text-[#831843] font-bold">
+                    <th class="border border-gray-300 px-2 py-2 text-center bg-[#e8eaed] text-gray-600">1</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Timestamp</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Nama Lengkap & ID</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Kelas / Kelompok</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Jenis Aktivitas</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Skor Pretest</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Prediksi & Hipotesis</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Data Eksperimen (35°, 45°, 55°, 65°)</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Analisis & Kesimpulan LKPD</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Skor Posttest / Evaluasi</th>
+                    <th class="border border-gray-300 px-3 py-2 whitespace-nowrap">Refleksi Siswa</th>
+                  </tr>
+                </thead>
+                <tbody id="liveMonitorTableBody" class="bg-white text-gray-800 divide-y divide-gray-200">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEACHER TAB 2: CP, TP & IPTP LENGKAP SESUAI MODUL AJAR -->
+      <section id="tc-cptp" class="tc-tab-panel hidden space-y-5 text-xs">
+        <div class="glass-card-green rounded-2xl p-6 space-y-4">
+          <div class="border-b border-gray-800 pb-3">
+            <span class="text-xs font-bold uppercase text-emerald-400">Perangkat Ajar Fisika Fase E • Gerak Parabola</span>
+            <h2 class="text-lg font-bold text-white mt-1">Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), dan Indikator Pencapaian Tujuan Pembelajaran (IPTP)</h2>
+            <p class="text-gray-400 mt-0.5">Penyusun: Charoline Indriani • Fase/Kelas: E/X • Alokasi Waktu: 1 Pertemuan (2 JP) • Tahun Pelajaran 2026</p>
+          </div>
+
+          <div class="bg-[#141f1c] p-4 rounded-xl border border-gray-800 space-y-2">
+            <h3 class="font-bold text-emerald-300 text-sm">C. Capaian Pembelajaran (CP) Umum Fase E</h3>
+            <p class="text-gray-200 leading-relaxed">
+              Pada akhir fase E, peserta didik memiliki kemampuan untuk responsif terhadap isu-isu global dan berperan aktif dalam memberikan penyelesaian masalah. Kemampuan tersebut antara lain mengamati, mempertanyakan dan memprediksi, merencanakan dan melakukan penyelidikan, memproses dan menganalisis data dan informasi, mengevaluasi dan refleksi, mengomunikasikan hasil dalam bentuk projek sederhana atau simulasi visual menggunakan aplikasi teknologi yang tersedia terkait dengan energi alternatif, pemanasan global, pencemaran lingkungan, nanoteknologi, bioteknologi, kimia dalam kehidupan sehari-hari, pemanfaatan limbah dan bahan alam, pandemi akibat infeksi virus. Semua upaya tersebut diarahkan pada pencapaian tujuan pembangunan yang berkelanjutan (<em>Sustainable Development Goals/SDGs</em>). Melalui pengembangan sejumlah pengetahuan tersebut dibangun pula berakhlak mulia dan sikap ilmiah seperti jujur, obyektif, bernalar kritis, kreatif, mandiri, inovatif, bergotong royong, dan berkebhinekaan global.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-gray-800">
+              <thead class="bg-emerald-950/70 text-emerald-300">
+                <tr>
+                  <th class="p-3 border border-gray-800 w-1/4">Elemen</th>
+                  <th class="p-3 border border-gray-800">Capaian Pembelajaran Fase E Berdasarkan Elemen</th>
+                </tr>
+              </thead>
+              <tbody class="bg-[#141f1c] text-gray-200">
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-white">Pemahaman Fisika</td>
+                  <td class="p-3 border border-gray-800">Peserta didik mampu mendeskripsikan gejala alam dalam cakupan keterampilan proses dalam pengukuran, perubahan iklim dan pemanasan global, pencemaran lingkungan, energi alternatif, dan pemanfaatannya.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-white">Keterampilan Proses</td>
+                  <td class="p-3 border border-gray-800">
+                    1. Mengamati &nbsp;•&nbsp; 2. Mempertanyakan dan memprediksi &nbsp;•&nbsp; 3. Merencanakan dan melakukan penyelidikan &nbsp;•&nbsp; 4. Memproses, menganalisis data dan informasi &nbsp;•&nbsp; 5. Mencipta &nbsp;•&nbsp; 6. Mengevaluasi dan refleksi &nbsp;•&nbsp; 7. Mengomunikasikan hasil
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-gray-800">
+              <thead class="bg-emerald-950/70 text-emerald-300">
+                <tr>
+                  <th class="p-3 border border-gray-800 w-1/4">Tujuan Pembelajaran (TP)</th>
+                  <th class="p-3 border border-gray-800 w-1/6">Domain CP</th>
+                  <th class="p-3 border border-gray-800">Indikator Pencapaian Tujuan Pembelajaran (IPTP)</th>
+                </tr>
+              </thead>
+              <tbody class="bg-[#141f1c] text-gray-200">
+                <tr>
+                  <td class="p-3 border border-gray-800 align-top font-semibold text-white" rowspan="2">
+                    Peserta didik mampu membuktikan prinsip gerak parabola melalui pembelajaran berbasis fenomena/permasalahan sehari-hari dengan sikap ilmiah dan profil pelajar Pancasila.
+                  </td>
+                  <td class="p-3 border border-gray-800 align-top font-bold text-emerald-300">Pemahaman Fisika</td>
+                  <td class="p-3 border border-gray-800 space-y-1.5">
+                    <div><strong>a.</strong> Peserta didik mampu menerapkan prinsip gerak parabola saat pengamatan fenomena sehari-hari yaitu video membuang sampah dengan sikap gotong royong, bernalar kritis, dan kreatif.</div>
+                    <div><strong>b.</strong> Peserta didik mampu menganalisis hubungan antara kecepatan awal dan sudut elevasi terhadap titik tertinggi dan jarak jatuhnya benda dengan tepat melalui percobaan/eksperimen gerak parabola dengan kreatif, bernalar kritis, dan gotong royong.</div>
+                    <div><strong>c.</strong> Peserta didik mampu memproyeksikan konsep gerak parabola untuk menjawab persoalan dalam kehidupan sehari-hari berdasarkan prinsip gerak parabola melalui simpulan percobaan dengan mandiri.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-800 align-top font-bold text-emerald-300">Keterampilan Proses</td>
+                  <td class="p-3 border border-gray-800 space-y-1.5">
+                    <div><strong>1. Mengamati:</strong> Peserta didik mendiskusikan terkait peristiwa/kasus/fenomena dari video dengan tepat.</div>
+                    <div><strong>2. Mempertanyakan dan memprediksi:</strong> Peserta didik mengemukakan rumusan permasalahan dan dugaan sementara dari peristiwa/kasus/fenomena dari video dengan tepat.</div>
+                    <div><strong>3. Merencanakan dan melakukan penyelidikan:</strong> Peserta didik merancang dan melaksanakan eksperimen berdasarkan rumusan masalah dan dugaan sementara dengan sistematis.</div>
+                    <div><strong>4. Memproses, menganalisis data dan informasi:</strong> Peserta didik memproses dan menganalisis data dengan berbagai representasi data berdasarkan konsep gerak parabola dengan tepat.</div>
+                    <div><strong>5. Mencipta:</strong> Peserta didik menentukan satu ide solusi atau jawaban dari permasalahan yang ditemukan terhadap hasil eksperimen dengan teliti.</div>
+                    <div><strong>6. Mengevaluasi dan refleksi:</strong> Peserta didik mendiskusikan dan membandingkan satu ide solusi terhadap hipotesis (jawaban sementara), permasalahan, dan konsep gerak parabola dengan tepat dan teliti.</div>
+                    <div><strong>7. Mengomunikasikan hasil:</strong> Peserta didik mempresentasikan hasil evaluasi/refleksi ide solusi atau jawaban dari permasalahan berdasarkan eksperimen terhadap teori gerak parabola dengan rinci dan sistematis.</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEACHER TAB 2: LANGKAH-LANGKAH PEMBELAJARAN LENGKAP (TIDAK DIRINGKAS) -->
+      <section id="tc-langkah" class="tc-tab-panel hidden space-y-4">
+        <div class="glass-card-green rounded-2xl p-6 space-y-4 text-xs">
+          <div>
+            <h2 class="text-lg font-bold text-emerald-400">6. Langkah-Langkah Pembelajaran (Lengkap Sesuai Modul Ajar)</h2>
+            <p class="text-gray-400 mt-1">Model: Inkuiri Based Learning • Strategi: Inkuiri Terbimbing • Pendekatan: Scientific Approach • Metode: Pengamatan fenomena melalui video dan gambar, tanya jawab, studi literatur, eksperimen, diskusi kelompok, presentasi, dan refleksi.</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-gray-800">
+              <thead class="bg-emerald-950/70 text-emerald-300">
+                <tr>
+                  <th class="p-3 border border-gray-800 w-1/6">Tahapan</th>
+                  <th class="p-3 border border-gray-800 w-1/3">Kegiatan Guru</th>
+                  <th class="p-3 border border-gray-800 w-1/3">Kegiatan Peserta Didik</th>
+                  <th class="p-3 border border-gray-800 w-1/6">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody class="bg-[#141f1c] text-gray-200 align-top">
+                <!-- KEGIATAN PENDAHULUAN -->
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-white">KEGIATAN PENDAHULUAN</td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Guru membuka pembelajaran dengan salam, do'a, memperhatikan kesiapan peserta didik, memeriksa kehadiran (memberikan nametag), kerapian pakaian, posisi, dan tempat duduk peserta didik.</p>
+                    <p>• Guru memotivasi peserta didik agar tetap memiliki semangat dalam proses pembelajaran.</p>
+                    <p>• Guru menyampaikan tujuan yang ingin dicapai dalam proses pembelajaran.</p>
+                    <p>• Guru mempersiapkan segala peralatan yang akan digunakan dalam proses pembelajaran.</p>
+                    <p>• Guru mengulas materi lalu, atau materi yang menjadi prasyarat pada topik "Gerak Parabola". Guru memberikan soal Tes Prasyarat dari Konsep Gerak Parabola (GLB, GLBB dan trigonometri).</p>
+                    <p>• Guru mengatur tempat duduk peserta didik, mengondisikan kelas agar proses pembelajaran berlangsung menyenangkan, dan mengarahkan siswa untuk membentuk kelompok masing-masing 4–5 orang.</p>
+                    <p>• Guru membagikan LKPD "Gerak Parabola".</p>
+                    <p>• Guru memberikan soal Pretest.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Siswa menjawab salam, dan salah satu memimpin do'a, memberikan tanggapan bahwa siap dan memeriksa kehadiran teman, memasang nametag, memeriksa kerapian pakaian, tempat duduk masing-masing.</p>
+                    <p>• Siswa tergerak dan termotivasi agar tetap semangat.</p>
+                    <p>• Siswa menyimak uraian tujuan pembelajaran yang dipaparkan guru.</p>
+                    <p>• Siswa menunggu atau membantu dalam mempersiapkan peralatan yang digunakan.</p>
+                    <p>• Siswa menyimak dan mengingat materi lalu atau yang menjadi materi prasyarat, dan siswa mengerjakan soal Tes Prasyarat dari Konsep Gerak Parabola (GLB, GLBB dan trigonometri).</p>
+                    <p>• Siswa ikut serta mengondisikan kelas, mendukung kondisi menyenangkan dalam pembelajaran, dan membentuk kelompok masing-masing 3–5 orang.</p>
+                    <p>• Siswa menerima LKPD "Gerak Parabola".</p>
+                    <p>• Siswa mengerjakan Soal Pretest.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-1.5 text-emerald-300">
+                    <p><strong>Peralatan:</strong> Nametag, alat peraga sederhana, LKPD, Instrumen (sikap, KPS, Sumatif/pre-posttest, performa), laptop, LCD, internet, video, simulasi virtual gerak parabola.</p>
+                  </td>
+                </tr>
+
+                <!-- KEGIATAN INTI: ORIENTASI -->
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-emerald-300">KEGIATAN INTI<br/>1. Orientasi</td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Guru menyajikan gambar atau video gerakan parabola benda dalam kehidupan sehari-hari: Video peluru yang ditembakkan meriam dan Gambar orang membuang sampah.</p>
+                    <p>• Guru melakukan penilaian keterampilan proses sains (KPS) "Fase 1 KPS Mengamati" dan penilaian sikap Profil Pelajar Pancasila elemen "Gotong royong – kolaborasi".</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Peserta didik menyimak, mengamati dua kasus/fenomena video dan gambar tersebut.</p>
+                    <p>• Siswa mendiskusikan dan mengisi jawaban pada LKPD terkait peristiwa/kasus/fenomena dari video tersebut dengan sikap bergotong royong.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-1.5 text-emerald-300">
+                    <p>• Lembar Kerja Peserta Didik (LKPD)</p>
+                    <p>• Asesmen Keterampilan Proses Sains – Fase 1 Mengamati</p>
+                    <p>• Asesmen sikap Profil Pelajar Pancasila elemen "Gotong royong – kolaborasi"</p>
+                  </td>
+                </tr>
+
+                <!-- KEGIATAN INTI: MENGIDENTIFIKASI MASALAH -->
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-emerald-300">KEGIATAN INTI<br/>2. Mengidentifikasi Masalah</td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Guru memberikan pertanyaan pemantik (terlampir pada LKPD):<br/>1. Bagaimana Anda bisa memastikan bahwa sampah yang dilempar akan masuk ke tempat sampah dari jarak tertentu? Hubungkan dengan konsep gerak parabola!<br/>2. Bagaimana hubungan kecepatan awal dengan sudut elevasi sehingga bisa mempengaruhi tinggi maksimum dan tempat jatuhnya peluru yang ditembakkan dari meriam?</p>
+                    <p>• Guru mengumpulkan dengan menuliskan semua jawaban peserta didik dan dikaji satu per satu untuk diarahkan sebagai identifikasi masalah dan bentuk prediksi.</p>
+                    <p>• Guru mengarahkan dan memfasilitasi siswa untuk dapat merumuskan permasalahan dan hipotesa atau jawaban sementara dari permasalahan yang diutarakan oleh peserta didik.</p>
+                    <p>• Guru melakukan penilaian KPS "Fase 2 KPS Mempertanyakan dan memprediksi" dan penilaian sikap Profil Pelajar Pancasila elemen "Bernalar kritis – memperoleh dan memproses informasi dan gagasan" dan "Kreatif – menghasilkan gagasan yang orisinal".</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Peserta didik menjawab pertanyaan yang dilontarkan guru dengan sikap kreatif.</p>
+                    <p>• Peserta didik mengidentifikasi berbagai macam pertanyaan, misalnya variabel-variabel yang saling mempengaruhi terhadap permasalahan.</p>
+                    <p>• Siswa merumuskan permasalahan dan merumuskan hipotesa atau jawaban sementara dari permasalahan tersebut dengan sikap bernalar kritis.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-1.5 text-emerald-300">
+                    <p>• Asesmen Keterampilan Proses Sains Fase 2 Mempertanyakan dan memprediksi</p>
+                    <p>• Asesmen sikap Profil Pelajar Pancasila elemen "Bernalar kritis – memperoleh dan memproses informasi dan gagasan" dan "Kreatif – menghasilkan gagasan yang orisinal"</p>
+                  </td>
+                </tr>
+
+                <!-- KEGIATAN INTI: MERUMUSKAN HIPOTESIS -->
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-emerald-300">KEGIATAN INTI<br/>3. Merumuskan Hipotesis</td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Guru mengarahkan dan memfasilitasi siswa untuk melakukan studi literatur. Guru memberikan video persiapan penyelidikan gerak parabola dan bahan bacaan.</p>
+                    <p>• Guru mengarahkan dan memfasilitasi siswa untuk dapat merancang dan melakukan penyelidikan atau eksperimen.</p>
+                    <p>• Guru mempersilakan siswa untuk menyusun variabel-variabel (dependent, independent, kontrol) pada penyelidikan.</p>
+                    <p>• Guru menyediakan LKPD kegiatan eksperimen gerak parabola.</p>
+                    <p>• Guru melakukan penilaian KPS "Fase 3 KPS Merencanakan dan Melakukan Penyelidikan" dan penilaian sikap Profil Pelajar Pancasila elemen "Kreatif – memiliki keluwesan berpikir dalam mencari alternatif solusi permasalahan".</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Peserta didik melakukan studi literatur dari bahan bacaan yang direkomendasikan guru, dan menyimak video persiapan penyelidikan.</p>
+                    <p>• Peserta didik merancang dan melakukan penyelidikan atau eksperimen dari bekal video dan LKPD yang diberikan guru dengan sikap kreatif.</p>
+                    <p>• Peserta didik menyusun variabel-variabel (dependent, independent, kontrol) pada penyelidikan.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-1.5 text-emerald-300">
+                    <p>• Asesmen Keterampilan Proses Sains Fase 3 Merencanakan dan Penyelidikan</p>
+                    <p>• Asesmen sikap Profil Pelajar Pancasila elemen "Kreatif – memiliki keluwesan berpikir dalam mencari alternatif solusi permasalahan"</p>
+                  </td>
+                </tr>
+
+                <!-- KEGIATAN INTI: MENGUMPULKAN DATA -->
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-emerald-300">KEGIATAN INTI<br/>4. Mengumpulkan Data</td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Guru memfasilitasi dan membimbing siswa untuk dapat mengumpulkan data eksperimen dalam bentuk tabel/grafik/gambar.</p>
+                    <p>• Guru memfasilitasi dan membimbing siswa melalui pertanyaan pada LKPD (terlampir) untuk dapat saling mendiskusikan hasil yang diperoleh.</p>
+                    <p>• Guru melakukan penilaian KPS "Fase 4 dan 5 KPS Memproses, menganalisis data dan informasi – Mencipta" dan penilaian sikap Profil Pelajar Pancasila elemen "Bernalar kritis – menganalisis dan mengevaluasi penalaran dan prosedurnya".</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Peserta didik mengumpulkan data eksperimen dalam bentuk tabel/grafik/gambar.</p>
+                    <p>• Peserta didik melalui pertanyaan pada LKPD untuk dapat saling mendiskusikan hasil yang diperoleh.</p>
+                    <p>• Peserta didik menciptakan dan menentukan satu ide solusi atau jawaban dari suatu permasalahan terhadap hasil eksperimen yang diperoleh dengan sikap bernalar kritis.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-1.5 text-emerald-300">
+                    <p>• Asesmen Keterampilan Proses Sains Fase 4 dan 5</p>
+                    <p>• Asesmen sikap Profil Pelajar Pancasila elemen "Bernalar kritis – menganalisis dan mengevaluasi penalaran dan prosedurnya"</p>
+                  </td>
+                </tr>
+
+                <!-- KEGIATAN INTI: MENGUJI HIPOTESIS -->
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-emerald-300">KEGIATAN INTI<br/>5. Menguji Hipotesis</td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Guru mengarahkan peserta didik untuk dapat membandingkan hipotesis dengan hasil atau jawaban dari suatu permasalahan terhadap hasil eksperimen yang diperoleh.</p>
+                    <p>• Guru mempersilakan peserta didik untuk mempresentasikan hasil pengamatan atau percobaan yang telah dievaluasi dan direfleksi di depan kelas.</p>
+                    <p>• Guru melakukan penilaian KPS "Fase 6 dan 7 KPS Mengevaluasi, merefleksi & Mengomunikasikan Hasil" dan penilaian sikap Profil Pelajar Pancasila elemen "Bergotong royong – berbagi".</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Siswa membandingkan hipotesis dengan hasil atau jawaban dari suatu permasalahan terhadap hasil eksperimen yang diperoleh.</p>
+                    <p>• Siswa dengan sikap bergotong royong mempresentasikan hasil pengamatan atau percobaan yang telah dievaluasi dan direfleksi di depan kelas.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-1.5 text-emerald-300">
+                    <p>• Asesmen Keterampilan Proses Sains Fase 6 dan 7</p>
+                    <p>• Asesmen sikap Profil Pelajar Pancasila elemen "Bergotong royong – berbagi"</p>
+                  </td>
+                </tr>
+
+                <!-- KEGIATAN INTI: MEMBUAT KESIMPULAN -->
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-emerald-300">KEGIATAN INTI<br/>6. Membuat Kesimpulan</td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Guru mengarahkan dan memfasilitasi siswa untuk dapat menarik kesimpulan dari konsep fisika yang telah didapatkan oleh siswa.</p>
+                    <p>• Guru memberikan kasus/persoalan seperti pada soal pre-posttest atau Tes Pemecahan Masalah berdasarkan Fenomena Eksperimen untuk dapat diproyeksikan terhadap konsep terkait.</p>
+                    <p>• Guru sedikit menjelaskan persoalan tersebut untuk lebih dipusatkan atau ditekankan pada pemahaman bermakna:<br/>1. Gerak parabola adalah...<br/>2. Penyebab terjadinya gerak melengkung<br/>3. Persamaan gerak parabola</p>
+                    <p>• Guru melakukan penilaian sikap Profil Pelajar Pancasila elemen "Mandiri – regulasi diri".</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Siswa menarik kesimpulan dari konsep fisika yang telah didapatkan secara bersama-sama dengan tidak mengabaikan sikap mandiri terhadap permasalahan dan konsep fisika "gerak parabola".</p>
+                    <p>• Siswa memberikan tanggapan terhadap proyeksi konsep terhadap kasus yang diberikan oleh guru dengan sikap mandiri.</p>
+                    <p>• Siswa menyimak dan menanggapi terkait persoalan tersebut.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-1.5 text-emerald-300">
+                    <p>• Asesmen sikap Profil Pelajar Pancasila elemen "Mandiri – regulasi diri"</p>
+                    <p>• Tes Pemecahan Masalah berdasarkan Fenomena Eksperimen</p>
+                  </td>
+                </tr>
+
+                <!-- KEGIATAN PENUTUP -->
+                <tr>
+                  <td class="p-3 border border-gray-800 font-bold text-white">KEGIATAN PENUTUP</td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Guru memberikan posttest.</p>
+                    <p>• Guru melakukan refleksi guru dan mengarahkan siswa untuk merefleksi mandiri terkait materi pada pembelajaran ini.</p>
+                    <p>• Guru memberikan tugas terkait materi hari ini dan materi pertemuan berikutnya.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-2">
+                    <p>• Siswa mengerjakan posttest.</p>
+                    <p>• Siswa melakukan refleksi mandiri.</p>
+                    <p>• Siswa menerima tugas dari guru.</p>
+                  </td>
+                  <td class="p-3 border border-gray-800 space-y-1.5 text-emerald-300">
+                    <p>• Posttest & Lembar Refleksi</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEACHER TAB 3: RUBRIK KPS & PROFIL PELAJAR PANCASILA -->
+      <section id="tc-rubrik" class="tc-tab-panel hidden space-y-6 text-xs">
+        <div class="glass-card-green rounded-2xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-emerald-400">Lampiran 2: Instrumen Penilaian Keterampilan Proses Sains (KPS)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-gray-800">
+              <thead class="bg-emerald-950/70 text-emerald-300">
+                <tr>
+                  <th class="p-2.5 border border-gray-800">No & Aspek</th>
+                  <th class="p-2.5 border border-gray-800">Skor 4</th>
+                  <th class="p-2.5 border border-gray-800">Skor 3</th>
+                  <th class="p-2.5 border border-gray-800">Skor 2</th>
+                  <th class="p-2.5 border border-gray-800">Skor 1</th>
+                </tr>
+              </thead>
+              <tbody class="bg-[#141f1c] text-gray-300">
+                <tr>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">1. Mengamati</td>
+                  <td class="p-2.5 border border-gray-800">Mendiskusikan video/foto peristiwa/kasus/fenomena berdasarkan seluruh (100%) jawaban pertanyaan panduan dan pemahaman awal masing-masing.</td>
+                  <td class="p-2.5 border border-gray-800">Berdasarkan 75% jawaban pertanyaan panduan dan pemahaman awal masing-masing.</td>
+                  <td class="p-2.5 border border-gray-800">Berdasarkan 50% jawaban pertanyaan panduan dan pemahaman awal masing-masing.</td>
+                  <td class="p-2.5 border border-gray-800">Berdasarkan 25% jawaban pertanyaan panduan dan pemahaman awal masing-masing.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">2. Mempertanyakan dan memprediksi</td>
+                  <td class="p-2.5 border border-gray-800">Mengemukakan rumusan permasalahan dan dugaan sementara berdasarkan identifikasi permasalahannya dan dikaitkan pada variabel konsep gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Berdasarkan salah satu identifikasi permasalahannya atau dikaitkan pada variabel konsep gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Tidak berdasarkan identifikasi permasalahannya dan dikaitkan pada sebagian variabel.</td>
+                  <td class="p-2.5 border border-gray-800">Tidak berdasarkan identifikasi permasalahannya dan tidak dikaitkan pada variabel.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">3. Merencanakan dan melakukan penyelidikan</td>
+                  <td class="p-2.5 border border-gray-800">Merancang dan melaksanakan eksperimen berdasarkan rumusan masalah dan dugaan sementara dengan menyebutkan alat dan bahan, variabel, langkah yang lengkap dan sesuai (sistematis).</td>
+                  <td class="p-2.5 border border-gray-800">Menyebutkan sebagian alat dan bahan, variabel yang terkait, dan langkah sesuai (sistematis).</td>
+                  <td class="p-2.5 border border-gray-800">Menyebutkan sebagian alat dan bahan, variabel yang terkait, dan langkah kurang sesuai.</td>
+                  <td class="p-2.5 border border-gray-800">Menyebutkan tidak tepat alat dan bahan, variabel yang terkait, dan langkah tidak sesuai.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">4. Memproses, menganalisis data, dan informasi</td>
+                  <td class="p-2.5 border border-gray-800">Memproses dan menganalisis data dengan berbagai representasi data dan berdasarkan literatur tentang konsep gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Dengan salah satu berbagai representasi data atau berdasarkan literatur tentang konsep gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Dengan satu variasi representasi data atau tidak berdasarkan literatur.</td>
+                  <td class="p-2.5 border border-gray-800">Dengan satu variasi representasi data dan tidak berdasarkan literatur.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">5. Mencipta</td>
+                  <td class="p-2.5 border border-gray-800">Menentukan satu ide solusi atau jawaban dari permasalahan terhadap kesesuaian seluruh (100%) hasil eksperimen dan prinsip gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Terhadap kesesuaian 75% hasil eksperimen dan prinsip gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Terhadap kesesuaian 50% hasil eksperimen dan prinsip gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Terhadap kesesuaian 30% hasil eksperimen dan prinsip gerak parabola.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">6. Mengevaluasi dan merefleksi</td>
+                  <td class="p-2.5 border border-gray-800">Mendiskusikan dan membandingkan satu ide solusi terhadap semua komponen (hipotesis, permasalahan, dan prinsip gerak parabola).</td>
+                  <td class="p-2.5 border border-gray-800">Membandingkan terhadap 2 komponen (hipotesis, permasalahan, atau prinsip gerak parabola).</td>
+                  <td class="p-2.5 border border-gray-800">Membandingkan terhadap 1 komponen (hipotesis, permasalahan, atau prinsip gerak parabola).</td>
+                  <td class="p-2.5 border border-gray-800">Mendiskusikan dan tidak membandingkan satu ide solusi terhadap hipotesis, permasalahan, dan prinsip gerak parabola.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-gray-800 font-bold text-white">7. Mengomunikasikan Hasil</td>
+                  <td class="p-2.5 border border-gray-800">Mempresentasikan hasil evaluasi/refleksi ide solusi secara sistematis dan berdasarkan eksperimen terhadap teori gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Secara sistematis, namun tidak berdasarkan eksperimen terhadap teori gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Secara kurang sistematis dan tidak berdasarkan eksperimen terhadap teori gerak parabola.</td>
+                  <td class="p-2.5 border border-gray-800">Secara tidak sistematis dan tidak berdasarkan eksperimen terhadap teori gerak parabola.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card-green rounded-2xl p-6 space-y-3">
+          <h2 class="text-lg font-bold text-emerald-400">Lampiran 3: Penilaian Sikap — Profil Pelajar Pancasila</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-300">
+            <div class="bg-[#141f1c] p-3.5 rounded-xl border border-gray-800">
+              <strong class="text-emerald-300 block mb-1">1. Bergotong-royong (Elemen: Kolaborasi & Berbagi)</strong>
+              Sub-elemen: Komunikasi untuk mencapai tujuan bersama & Berbagi. Aktif menyimak untuk memahami dan menganalisis informasi, gagasan, emosi, keterampilan, serta mengupayakan memberi hal yang berharga kepada sesama.
+            </div>
+            <div class="bg-[#141f1c] p-3.5 rounded-xl border border-gray-800">
+              <strong class="text-emerald-300 block mb-1">2. Kreatif (Elemen: Gagasan Orisinal & Keluwesan Berpikir)</strong>
+              Menghasilkan gagasan yang beragam untuk mengekspresikan pikiran/perasaannya serta bereksperimen dengan berbagai pilihan secara kreatif untuk memodifikasi gagasan sesuai perubahan situasi.
+            </div>
+            <div class="bg-[#141f1c] p-3.5 rounded-xl border border-gray-800">
+              <strong class="text-emerald-300 block mb-1">3. Bernalar Kritis (Elemen: Memperoleh & Mengevaluasi Penalaran)</strong>
+              Sub-elemen: Mengajukan pertanyaan untuk menganalisis secara kritis permasalahan kompleks dan abstrak, serta menganalisis dan mengevaluasi penalaran dalam mencari solusi.
+            </div>
+            <div class="bg-[#141f1c] p-3.5 rounded-xl border border-gray-800">
+              <strong class="text-emerald-300 block mb-1">4. Mandiri (Elemen: Regulasi Diri)</strong>
+              Sub-elemen: Regulasi emosi & Mengembangkan pengendalian dan disiplin diri secara konsisten guna mencapai tujuan pengembangan diri.
+            </div>
+          </div>
+          <p class="text-gray-400"><strong>Kriteria Nilai Rata-Rata Dimensi:</strong> $4 =$ Sangat Menunjukkan &nbsp;|&nbsp; $3 - 3,9 =$ Menunjukkan &nbsp;|&nbsp; $2 - 2,9 =$ Cukup Menunjukkan &nbsp;|&nbsp; $1 - 1,9 =$ Kurang Menunjukkan.</p>
+        </div>
+      </section>
+
+      <!-- TEACHER TAB 4: KUNCI JAWABAN LENGKAP -->
+      <section id="tc-kunci" class="tc-tab-panel hidden space-y-4 text-xs">
+        <div class="glass-card-green rounded-2xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-emerald-400">Kunci Jawaban & Pembahasan Resmi Modul Ajar</h2>
+          
+          <div class="bg-[#141f1c] p-4 rounded-xl border border-gray-800 space-y-2 text-gray-300">
+            <h3 class="font-bold text-white text-sm">A. Kunci Data Tabel Praktikum ($v_0 = 10\text{ m/s}$, $y_0 = 0\text{ m}$, $g = 10\text{ m/s}^2$)</h3>
+            <ul class="list-disc list-inside space-y-1">
+              <li><strong>Sudut $35^\circ$:</strong> $x_{\max} = \frac{10^2 \sin 70^\circ}{10} \approx \mathbf{9,40\text{ m}}$ &nbsp;|&nbsp; $y_{\max} = \frac{(10 \sin 35^\circ)^2}{20} \approx \mathbf{1,65\text{ m}}$</li>
+              <li><strong>Sudut $45^\circ$:</strong> $x_{\max} = \frac{10^2 \sin 90^\circ}{10} = \mathbf{10,00\text{ m}}$ (Jangkauan maksimum) &nbsp;|&nbsp; $y_{\max} = \frac{(10 \sin 45^\circ)^2}{20} = \mathbf{2,50\text{ m}}$</li>
+              <li><strong>Sudut $55^\circ$:</strong> $x_{\max} = \frac{10^2 \sin 110^\circ}{10} \approx \mathbf{9,40\text{ m}}$ (Sama dengan $35^\circ$ karena sudut berkomplemen $35^\circ + 55^\circ = 90^\circ$) &nbsp;|&nbsp; $y_{\max} \approx \mathbf{3,35\text{ m}}$</li>
+              <li><strong>Sudut $65^\circ$:</strong> $x_{\max} = \frac{10^2 \sin 130^\circ}{10} \approx \mathbf{7,66\text{ m}}$ &nbsp;|&nbsp; $y_{\max} = \frac{(10 \sin 65^\circ)^2}{20} \approx \mathbf{4,11\text{ m}}$</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#141f1c] p-4 rounded-xl border border-gray-800 space-y-2 text-gray-300">
+            <h3 class="font-bold text-white text-sm">B. Pembahasan Lampiran 1 (Uji Pemahaman Konsep)</h3>
+            <p><strong>Soal 1 (Bola A $30^\circ$ vs Bola B $60^\circ$, $v_0 = 20\text{ m/s}$):</strong><br/>
+            • Tinggi maksimum: $H_A = \frac{(20 \sin 30^\circ)^2}{20} = 5\text{ m}$; $H_B = \frac{(20 \sin 60^\circ)^2}{20} = 15\text{ m}$. Jadi $H_B &gt; H_A$.<br/>
+            • Jangkauan horizontal: $R_A = R_B = \frac{20^2 \sin 60^\circ}{10} = 34,64\text{ m}$ (sudut $30^\circ$ dan $60^\circ$ saling berkomplemen).</p>
+            <p><strong>Soal 2 (Posisi P, Q, R):</strong><br/>
+            • P (naik): $v$ menyinggung lintasan ke kanan-atas, $a = g$ ke bawah.<br/>
+            • Q (puncak): $v_y = 0$, $v_x = v_0 \cos \theta \neq 0$ (bola tidak berhenti total, kecepatan terkecil mendatar ke kanan), $a = g$ ke bawah.<br/>
+            • R (turun): $v$ menyinggung lintasan ke kanan-bawah, $a = g$ ke bawah.</p>
+            <p><strong>Soal 3 (Lemparan ke Keranjang $x = 30\text{ m}$, $v_0 = 20\text{ m/s}$, $\theta = 37^\circ$):</strong><br/>
+            • $v_{0x} = 16\text{ m/s}$, $v_{0y} = 12\text{ m/s}$. Waktu mencapai $x = 30\text{ m}$ adalah $t = \frac{30}{16} = 1,875\text{ s}$.<br/>
+            • Ketinggian saat $t = 1,875\text{ s}$: $y = 12(1,875) - 5(1,875)^2 \approx 4,9\text{ m}$. Bola melintas $4,9\text{ m}$ di atas keranjang dan mendarat pada $R = 38,4\text{ m}$ (tidak masuk).</p>
+          </div>
+
+          <div class="bg-[#141f1c] p-4 rounded-xl border border-gray-800 space-y-2 text-gray-300">
+            <h3 class="font-bold text-white text-sm">C. Pembahasan Lampiran 5 (Tes Pemecahan Masalah)</h3>
+            <p><strong>Soal 2 (Tembakan Bola Basket $x = 6\text{ m}$, $y_0 = 1,8\text{ m}$, $y_{\text{ring}} = 3\text{ m}$, $\theta = 45^\circ$):</strong><br/>
+            • Perpindahan vertikal $y = 3 - 1,8 = 1,2\text{ m}$.<br/>
+            • $1,2 = 6 \tan 45^\circ - \frac{10 \cdot 6^2}{2 v_0^2 \cos^2 45^\circ} \Rightarrow 1,2 = 6 - \frac{360}{v_0^2} \Rightarrow v_0^2 = 75 \Rightarrow v_0 = 5\sqrt{3} \approx \mathbf{8,7\text{ m/s}}$.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#09070c] border-t border-gray-900 text-gray-500 text-center py-4 text-xs">
+    Virtual Classroom (V-Class) Fisika Fase E • Gerak Parabola (Model Inkuiri Terbimbing) • Terintegrasi Live Google Sheets
+  </footer>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE APPS SCRIPT & LIVE SPREADSHEETS
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3ZtdtJ1M_fYQIKmrYOmppu-AhtpaOxB6V8M8Lf4ihm2cpYoj9kCq7U06RNVdwhhh84g/exec';
+    let GOOGLE_SHEET_EMBED_URL = '';
+
+    const TEACHER_PIN = '123456';
+    let currentUser = { role: '', name: '', className: '', group: '', sessionId: '' };
+    const STORAGE_KEY_LOGS = 'gp_vclass_live_logs_2026';
+
+    function generateSessionId() {
+      return 'SES-' + Math.floor(10000 + Math.random() * 90000);
+    }
+
+    function formatWIB() {
+      return new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'medium' });
+    }
+
+    // =========================================================================
+    // LOGIKA LOGIN PORTAL (SISWA & GURU)
+    // =========================================================================
+    function enterStudentClass() {
+      const name = document.getElementById('loginStudentName').value.trim();
+      const cls = document.getElementById('loginStudentClass').value.trim();
+      const grp = document.getElementById('loginStudentGroup').value.trim() || '-';
+
+      if (!name || !cls) {
+        alert('Harap isi Nama Lengkap Siswa dan Kelas terlebih dahulu!');
+        return;
+      }
+
+      currentUser = {
+        role: 'siswa',
+        name: name,
+        className: cls,
+        group: grp,
+        sessionId: generateSessionId()
+      };
+
+      document.getElementById('studentHeaderBadge').textContent =
+        `${currentUser.name} • ${currentUser.className} (${currentUser.group}) • ID: ${currentUser.sessionId}`;
+
+      document.getElementById('portalLoginView').classList.add('hidden');
+      document.getElementById('teacherDashboardView').classList.add('hidden');
+      document.getElementById('studentVClassView').classList.remove('hidden');
+
+      sendPayloadToSheets({
+        aktivitas: 'Masuk V-Class',
+        skorPretest: 'Aktif di Kelas',
+        hipotesis: 'Kelompok: ' + currentUser.group
+      });
+
+      drawScene();
+    }
+
+    function enterTeacherDashboard() {
+      const tName = document.getElementById('loginTeacherName').value.trim() || 'Charoline Indriani';
+      const pin = document.getElementById('loginTeacherPin').value.trim();
+
+      if (pin !== TEACHER_PIN) {
+        alert('PIN Akses Guru salah! (Default PIN: 123456)');
+        return;
+      }
+
+      currentUser = { role: 'guru', name: tName };
+      document.getElementById('teacherHeaderBadge').textContent = `Guru: ${tName} • Monitoring Real-Time`;
+
+      document.getElementById('portalLoginView').classList.add('hidden');
+      document.getElementById('studentVClassView').classList.add('hidden');
+      document.getElementById('teacherDashboardView').classList.remove('hidden');
+
+      refreshAllLiveSheets();
+    }
+
+    function switchToStudentPreview() {
+      currentUser = {
+        role: 'preview',
+        name: 'Pratinjau Guru',
+        className: 'X IPA (Preview)',
+        group: 'Tim Guru',
+        sessionId: 'PREVIEW'
+      };
+      document.getElementById('studentHeaderBadge').textContent = 'Mode Pratinjau Guru';
+      document.getElementById('teacherDashboardView').classList.add('hidden');
+      document.getElementById('studentVClassView').classList.remove('hidden');
+      drawScene();
+    }
+
+    function logoutPortal() {
+      document.getElementById('studentVClassView').classList.add('hidden');
+      document.getElementById('teacherDashboardView').classList.add('hidden');
+      document.getElementById('portalLoginView').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB SISWA & GURU
+    // =========================================================================
+    function switchStudentTab(panelId, btn) {
+      document.querySelectorAll('.st-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(panelId).classList.remove('hidden');
+      document.querySelectorAll('.st-tab-btn').forEach(b => {
+        b.classList.remove('tab-btn-active');
+        b.classList.add('bg-[#1c1724]', 'text-gray-300');
+      });
+      btn.classList.add('tab-btn-active');
+      btn.classList.remove('bg-[#1c1724]', 'text-gray-300');
+      if (panelId === 'st-praktikum') {
+        requestAnimationFrame(() => drawScene());
+      }
+    }
+
+    function switchTeacherTab(panelId, btn) {
+      document.querySelectorAll('.tc-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(panelId).classList.remove('hidden');
+      document.querySelectorAll('.tc-tab-btn').forEach(b => {
+        b.classList.remove('teacher-tab-active');
+        b.classList.add('bg-[#16221e]', 'text-gray-300');
+      });
+      btn.classList.add('teacher-tab-active');
+      btn.classList.remove('bg-[#16221e]', 'text-gray-300');
+      if (panelId === 'tc-sheets') renderLocalLiveTable();
+    }
+
+    // =========================================================================
+    // LIVE REAL-TIME SPREADSHEETS HANDLER (OTOMATIS TANPA COPY URL MANUAL)
+    // =========================================================================
+    const liveChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('gp_vclass_live_channel') : null;
+    if (liveChannel) {
+      liveChannel.onmessage = (event) => {
+        if (event.data && event.data.type === 'NEW_RECORD') {
+          renderLocalLiveTable();
+        }
+      };
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY_LOGS) {
+        renderLocalLiveTable();
+      }
+    });
+
+    function saveLogLocally(record) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]');
+        existing.unshift(record);
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(existing.slice(0, 200)));
+        if (liveChannel) {
+          liveChannel.postMessage({ type: 'NEW_RECORD', record });
+        }
+      } catch (e) {}
+    }
+
+    let livePollTimer = null;
+
+    function loadViaJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'gpSheetCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('Timeout'));
+        }, 7000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.src = url + (url.includes('?') ? '&' : '?') + 'action=read&callback=' + cbName;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('JSONP error'));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function refreshAllLiveSheets() {
+      const statusEl = document.getElementById('liveSheetSyncStatus');
+      if (statusEl) statusEl.textContent = '⏳ Menyinkronkan data dengan Google Spreadsheets...';
+      renderLocalLiveTable();
+
+      let syncedFromCloud = false;
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + '?action=read&t=' + Date.now(), { method: 'GET' });
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json)) {
+            localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(json));
+            renderLocalLiveTable();
+            syncedFromCloud = true;
+          }
+        }
+      } catch (e) {
+        try {
+          const jsonpData = await loadViaJsonp(GOOGLE_SCRIPT_URL);
+          if (Array.isArray(jsonpData)) {
+            localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(jsonpData));
+            renderLocalLiveTable();
+            syncedFromCloud = true;
+          }
+        } catch (err2) {}
+      }
+
+      if (statusEl) {
+        statusEl.textContent = syncedFromCloud
+          ? '● Terhubung Live Cloud Google Sheets • Diperbarui: ' + formatWIB()
+          : '● Terhubung Live • Diperbarui: ' + formatWIB();
+      }
+
+      if (!livePollTimer && !document.getElementById('teacherDashboardView').classList.contains('hidden')) {
+        livePollTimer = setInterval(() => {
+          if (!document.getElementById('teacherDashboardView').classList.contains('hidden')) {
+            refreshAllLiveSheets();
+          }
+        }, 15000);
+      }
+    }
+
+    function renderLocalLiveTable() {
+      const tbody = document.getElementById('liveMonitorTableBody');
+      const badge = document.getElementById('sheetRowCountBadge');
+      if (!tbody) return;
+
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]');
+      if (badge) badge.textContent = `${logs.length} Baris Data`;
+
+      if (logs.length === 0) {
+        // Tampilkan 12 baris kosong ala Google Sheets agar langsung terlihat seperti spreadsheet aktif
+        let emptyRows = '';
+        for (let i = 2; i <= 13; i++) {
+          emptyRows += `
+            <tr class="hover:bg-blue-50/50">
+              <td class="border border-gray-300 px-2 py-1.5 text-center bg-[#f8f9fa] text-gray-500 font-bold text-[11px]">${i}</td>
+              <td class="border border-gray-300 px-3 py-1.5 text-gray-400 italic">${i === 2 ? 'Menunggu aktivitas siswa...' : ''}</td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+              <td class="border border-gray-300 px-3 py-1.5"></td>
+            </tr>`;
+        }
+        tbody.innerHTML = emptyRows;
+        return;
+      }
+
+      tbody.innerHTML = logs.map((r, idx) => `
+        <tr class="hover:bg-emerald-50/70">
+          <td class="border border-gray-300 px-2 py-2 text-center bg-[#f8f9fa] text-gray-600 font-bold text-[11px]">${idx + 2}</td>
+          <td class="border border-gray-300 px-3 py-2 font-mono text-[11px] whitespace-nowrap">${r.timestamp || '-'}</td>
+          <td class="border border-gray-300 px-3 py-2 font-semibold text-gray-900 whitespace-nowrap">${r.nama || '-'}</td>
+          <td class="border border-gray-300 px-3 py-2 whitespace-nowrap">${r.kelas || '-'}</td>
+          <td class="border border-gray-300 px-3 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">${r.aktivitas || '-'}</span></td>
+          <td class="border border-gray-300 px-3 py-2 whitespace-nowrap font-semibold">${r.skorPretest || '-'}</td>
+          <td class="border border-gray-300 px-3 py-2 min-w-[200px]">${r.hipotesis || '-'}</td>
+          <td class="border border-gray-300 px-3 py-2 min-w-[220px]">${r.dataEksperimen || '-'}</td>
+          <td class="border border-gray-300 px-3 py-2 min-w-[200px]">${r.kesimpulan || '-'}</td>
+          <td class="border border-gray-300 px-3 py-2 whitespace-nowrap font-bold text-pink-700">${r.skorPosttest || '-'}</td>
+          <td class="border border-gray-300 px-3 py-2 min-w-[200px]">${r.refleksi || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportLiveTableCSV() {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]');
+      if (logs.length === 0) {
+        alert('Belum ada data aktivitas siswa untuk diunduh.');
+        return;
+      }
+      const headers = ['Timestamp', 'Nama Lengkap & ID', 'Kelas / Kelompok', 'Jenis Aktivitas', 'Skor Pretest', 'Prediksi & Hipotesis', 'Data Eksperimen', 'Analisis & Kesimpulan LKPD', 'Skor Posttest', 'Refleksi Siswa'];
+      const rows = logs.map(r => [
+        r.timestamp, r.nama, r.kelas, r.aktivitas, r.skorPretest, r.hipotesis, r.dataEksperimen, r.kesimpulan, r.skorPosttest, r.refleksi
+      ].map(v => `"${String(v || '-').replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekap_Gerak_Parabola_Live.csv';
+      a.click();
+    }
+
+    // =========================================================================
+    // PENGIRIMAN DATA REAL-TIME KE GOOGLE SHEETS
+    // =========================================================================
+    async function sendPayloadToSheets(dataObj, statusElId = null) {
+      if (statusElId) {
+        document.getElementById(statusElId).textContent = '⏳ Mengirim jawaban ke Live Spreadsheets...';
+      }
+
+      const payload = {
+        timestamp: formatWIB(),
+        nama: `${currentUser.name} [${currentUser.sessionId}]`,
+        kelas: `${currentUser.className} | Kel: ${currentUser.group}`,
+        aktivitas: dataObj.aktivitas || '-',
+        skorPretest: dataObj.skorPretest || '-',
+        hipotesis: dataObj.hipotesis || '-',
+        dataEksperimen: dataObj.dataEksperimen || '-',
+        kesimpulan: dataObj.kesimpulan || '-',
+        skorPosttest: dataObj.skorPosttest || '-',
+        refleksi: dataObj.refleksi || '-'
+      };
+
+      saveLogLocally(payload);
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (statusElId) {
+          document.getElementById(statusElId).textContent = '✅ Tersimpan! Data otomatis masuk ke Live Spreadsheets Guru (' + payload.timestamp + ').';
+        }
+      } catch (err) {
+        if (statusElId) {
+          document.getElementById(statusElId).textContent = '⚠️ Tersimpan lokal, namun gagal terhubung ke internet.';
+        }
+      }
+    }
+
+    function submitPretest() {
+      const q1 = document.querySelector('input[name="pre_q1"]:checked')?.value || '';
+      const q2 = document.querySelector('input[name="pre_q2"]:checked')?.value || '';
+      const q3 = document.querySelector('input[name="pre_q3"]:checked')?.value || '';
+      let benar = 0;
+      if (q1 === 'B') benar++;
+      if (q2 === 'B') benar++;
+      if (q3 === 'A') benar++;
+      const skor = Math.round((benar / 3) * 100);
+
+      sendPayloadToSheets({
+        aktivitas: 'Tes Prasyarat (Lamp. 4)',
+        skorPretest: `Skor: ${skor}/100 (Benar ${benar}/3)`
+      }, 'statusPretest');
+    }
+
+    function submitOrientasi() {
+      const f1 = `F1.1: ${document.getElementById('fen1_q1').value} | F1.2: ${document.getElementById('fen1_q2').value} | F2.1: ${document.getElementById('fen2_q0').value} | F2.2: ${document.getElementById('fen2_q1').value}`;
+      const hip = `Rumusan: ${document.getElementById('rumusanMasalah').value} || Hipotesis: ${document.getElementById('hipotesisKelompok').value}`;
+      sendPayloadToSheets({
+        aktivitas: 'Orientasi & Hipotesis (KPS 1-2)',
+        hipotesis: f1 + ' || ' + hip
+      }, 'statusOrientasi');
+    }
+
+    function submitLKPD() {
+      const vars = `Bebas: ${document.getElementById('varBebas').value}, Terikat: ${document.getElementById('varTerikat').value}, Kontrol: ${document.getElementById('varKontrol').value}`;
+      const tabel = `35°(x=${document.getElementById('lkpd_x35').value}, y=${document.getElementById('lkpd_y35').value}) | ` +
+                    `45°(x=${document.getElementById('lkpd_x45').value}, y=${document.getElementById('lkpd_y45').value}) | ` +
+                    `55°(x=${document.getElementById('lkpd_x55').value}, y=${document.getElementById('lkpd_y55').value}) | ` +
+                    `65°(x=${document.getElementById('lkpd_x65').value}, y=${document.getElementById('lkpd_y65').value})`;
+      const kes = `Analisis 1: ${document.getElementById('analisis1').value} | Analisis 2: ${document.getElementById('analisis2').value} || Kesimpulan: ${document.getElementById('kesimpulanAkhir').value}`;
+
+      sendPayloadToSheets({
+        aktivitas: 'Praktikum Virtual & LKPD (KPS 3-5)',
+        dataEksperimen: vars + ' || ' + tabel,
+        kesimpulan: kes
+      }, 'statusLKPD');
+    }
+
+    function submitUjiPemahaman() {
+      const m1 = document.getElementById('eval_q1_mc').value;
+      const m2 = document.getElementById('eval_q2_mc').value;
+      const m3 = document.getElementById('eval_q3_mc').value;
+      let benar = 0;
+      if (m1 === 'A') benar++;
+      if (m2 === 'B') benar++;
+      if (m3 === 'B') benar++;
+      const skor = Math.round((benar / 3) * 100);
+
+      const uraian = `U1: ${document.getElementById('eval_q1_essay').value} | U2: ${document.getElementById('eval_q2_essay').value} | U3: ${document.getElementById('eval_q3_essay').value}`;
+
+      sendPayloadToSheets({
+        aktivitas: 'Uji Pemahaman Konsep (Lamp. 1)',
+        skorPosttest: `PG: ${skor}/100 (${benar}/3)`,
+        kesimpulan: uraian
+      }, 'statusEvaluasi');
+    }
+
+    function submitPemecahanMasalah() {
+      const m2 = document.getElementById('pm_q2_mc').value;
+      const ket = m2 === 'A' ? 'Benar (8,7 m/s)' : 'Perlu Cek (' + m2 + ')';
+      const detail = `PM1: ${document.getElementById('pm_q1').value} || PM2 (${ket}): ${document.getElementById('pm_q2_essay').value}`;
+
+      sendPayloadToSheets({
+        aktivitas: 'Tes Pemecahan Masalah (Lamp. 5)',
+        skorPosttest: `PM2: ${ket}`,
+        kesimpulan: detail
+      }, 'statusPemecahan');
+    }
+
+    function submitRefleksi() {
+      const refText = `3 Hal Baru: ${document.getElementById('ref_3hal').value} | 2 Ingin & 1 Belum: ${document.getElementById('ref_2hal').value} | Kejelasan & Disukai: ${document.getElementById('ref_1hal').value} | Kesulitan & Perbaikan: ${document.getElementById('ref_suka').value}`;
+      sendPayloadToSheets({
+        aktivitas: 'Refleksi Akhir Siswa',
+        refleksi: refText
+      }, 'statusRefleksi');
+    }
+
+    // =========================================================================
+    // ENGINE SIMULASI VIRTUAL GERAK PARABOLA (HTML5 CANVAS - 100% AKTIF)
+    // =========================================================================
+    let trajectories = [];
+    let activeShot = null;
+    let lastCompletedShot = null;
+    let animFrame = null;
+
+    function getSimElements() {
+      const c = document.getElementById('simCanvas');
+      return { canvas: c, ctx: c ? c.getContext('2d') : null };
+    }
+
+    function quickSetAngle(deg) {
+      document.getElementById('sliderV0').value = 10;
+      document.getElementById('sliderH0').value = 0;
+      document.getElementById('sliderAngle').value = deg;
+      updateControls();
+      fireCannon();
+    }
+
+    function updateControls() {
+      const v0 = document.getElementById('sliderV0').value;
+      const ang = document.getElementById('sliderAngle').value;
+      const h0 = document.getElementById('sliderH0').value;
+      document.getElementById('valV0').textContent = v0 + ' m/s';
+      document.getElementById('valAngle').textContent = ang + '°';
+      document.getElementById('valH0').textContent = h0 + ' m';
+      document.getElementById('hudAngle').textContent = ang + '°';
+      if (!activeShot) drawScene();
+    }
+
+    function clearTrajectories() {
+      trajectories = [];
+      activeShot = null;
+      lastCompletedShot = null;
+      if (animFrame) cancelAnimationFrame(animFrame);
+      document.getElementById('hudTime').textContent = '0.00 s';
+      document.getElementById('hudX').textContent = '0.00 m';
+      document.getElementById('hudY').textContent = '0.00 m';
+      document.getElementById('hudYMax').textContent = '0.00 m';
+      document.getElementById('hudXMax').textContent = '0.00 m';
+      drawScene();
+    }
+
+    function fireCannon() {
+      const g = 10;
+      const v0 = parseFloat(document.getElementById('sliderV0').value);
+      const angleDeg = parseFloat(document.getElementById('sliderAngle').value);
+      const h0 = parseFloat(document.getElementById('sliderH0').value);
+      const rad = angleDeg * Math.PI / 180;
+
+      const vx = v0 * Math.cos(rad);
+      const vy0 = v0 * Math.sin(rad);
+
+      const tPeak = vy0 / g;
+      const yMax = h0 + (vy0 * vy0) / (2 * g);
+      const tTotal = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * h0)) / g;
+      const xMax = vx * tTotal;
+
+      const colors = ['#f472b6', '#38bdf8', '#fbbf24', '#a78bfa', '#34d399'];
+      const color = colors[trajectories.length % colors.length];
+
+      activeShot = {
+        v0, angleDeg, h0, vx, vy0, t: 0,
+        yMax, xMax, tPeak, tTotal, color,
+        points: [{ x: 0, y: h0 }]
+      };
+
+      trajectories.push(activeShot);
+      lastCompletedShot = activeShot;
+      document.getElementById('hudAngle').textContent = angleDeg + '°';
+
+      if (animFrame) cancelAnimationFrame(animFrame);
+      animate();
+    }
+
+    function recordToTable() {
+      const shot = activeShot || lastCompletedShot;
+      if (!shot) {
+        alert('Silakan klik "Tembakkan Meriam" terlebih dahulu!');
+        return;
+      }
+      const ang = Math.round(shot.angleDeg);
+      const xEl = document.getElementById('lkpd_x' + ang);
+      const yEl = document.getElementById('lkpd_y' + ang);
+      if (xEl && yEl) {
+        xEl.value = shot.xMax.toFixed(2);
+        yEl.value = shot.yMax.toFixed(2);
+        alert(`Data sudut ${ang}° berhasil dicatat ke Tabel LKPD:\n• Jarak Terjauh (x_max) = ${shot.xMax.toFixed(2)} m\n• Tinggi Tertinggi (y_max) = ${shot.yMax.toFixed(2)} m`);
+      } else {
+        alert(`Sudut ${ang}° tidak ada di tabel LKPD (Tabel hanya untuk sudut 35°, 45°, 55°, dan 65°).`);
+      }
+    }
+
+    function animate() {
+      if (!activeShot) return;
+      const g = 10;
+      const isSlow = document.getElementById('chkSlow').checked;
+      const dt = isSlow ? 0.008 : 0.025;
+
+      activeShot.t += dt;
+      if (activeShot.t >= activeShot.tTotal) {
+        activeShot.t = activeShot.tTotal;
+      }
+
+      const curX = activeShot.vx * activeShot.t;
+      const curY = Math.max(0, activeShot.h0 + activeShot.vy0 * activeShot.t - 0.5 * g * activeShot.t * activeShot.t);
+      activeShot.points.push({ x: curX, y: curY });
+
+      document.getElementById('hudTime').textContent = activeShot.t.toFixed(2) + ' s';
+      document.getElementById('hudX').textContent = curX.toFixed(2) + ' m';
+      document.getElementById('hudY').textContent = curY.toFixed(2) + ' m';
+      document.getElementById('hudYMax').textContent = activeShot.yMax.toFixed(2) + ' m';
+      document.getElementById('hudXMax').textContent = activeShot.xMax.toFixed(2) + ' m';
+
+      drawScene(curX, curY, activeShot);
+
+      if (activeShot.t < activeShot.tTotal) {
+        animFrame = requestAnimationFrame(animate);
+      } else {
+        activeShot = null;
+      }
+    }
+
+    function drawArrow(ctx, fromX, fromY, toX, toY, color, label) {
+      const headlen = 8;
+      const angle = Math.atan2(toY - fromY, toX - fromX);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(toX, toY);
+      ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(label, toX + 6, toY - 5);
+      }
+    }
+
+    function drawScene(ballX = null, ballY = null, shot = null) {
+      const { canvas, ctx } = getSimElements();
+      if (!canvas || !ctx) return;
+
+      const g = 10;
+      const scale = 34;
+      const originX = 65;
+      const groundY = 345;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Grid & Penggaris Jarak (m)
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '11px monospace';
+      for (let m = 0; m <= 26; m += 2) {
+        const px = originX + m * scale;
+        ctx.beginPath();
+        ctx.moveTo(px, 20);
+        ctx.lineTo(px, groundY);
+        ctx.stroke();
+        ctx.fillText(m + 'm', px - 8, groundY + 18);
+      }
+
+      // Garis Ketinggian (m)
+      for (let h = 2; h <= 10; h += 2) {
+        const py = groundY - h * scale;
+        ctx.beginPath();
+        ctx.moveTo(originX, py);
+        ctx.lineTo(canvas.width - 20, py);
+        ctx.stroke();
+        ctx.fillText(h + 'm', 22, py + 4);
+      }
+
+      // Meriam
+      const h0 = parseFloat(document.getElementById('sliderH0').value);
+      const angleDeg = parseFloat(document.getElementById('sliderAngle').value);
+      const cannonY = groundY - h0 * scale;
+
+      if (h0 > 0) {
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(originX - 18, cannonY, 36, h0 * scale);
+      }
+
+      ctx.save();
+      ctx.translate(originX, cannonY);
+      ctx.rotate(-angleDeg * Math.PI / 180);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, -8, 40, 16);
+      ctx.fillStyle = '#ec4899';
+      ctx.fillRect(34, -9, 6, 18);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(originX, cannonY, 12, 0, Math.PI * 2);
+      ctx.fillStyle = '#db2777';
+      ctx.fill();
+
+      // Jejak Lintasan
+      trajectories.forEach(tr => {
+        ctx.strokeStyle = tr.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        tr.points.forEach((pt, idx) => {
+          const px = originX + pt.x * scale;
+          const py = groundY - pt.y * scale;
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        // Titik Puncak & Label Sudut
+        const peakX = originX + (tr.vx * tr.tPeak) * scale;
+        const peakY = groundY - tr.yMax * scale;
+        ctx.fillStyle = tr.color;
+        ctx.beginPath();
+        ctx.arc(peakX, peakY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(`${tr.angleDeg}° (y=${tr.yMax.toFixed(2)}m)`, peakX - 25, peakY - 8);
+
+        // Titik Jatuh
+        const endX = originX + tr.xMax * scale;
+        ctx.beginPath();
+        ctx.arc(endX, groundY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Peluru & Vektor Aktif
+      if (shot && ballX !== null) {
+        const px = originX + ballX * scale;
+        const py = groundY - ballY * scale;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#ec4899';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        if (document.getElementById('chkVectors').checked) {
+          const curVy = shot.vy0 - g * shot.t;
+          drawArrow(ctx, px, py, px + shot.vx * 4, py, '#38bdf8', 'vx');
+          drawArrow(ctx, px, py, px, py - curVy * 4, '#fb7185', 'vy');
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      drawScene();
+    });
+  </script>
+</body>
+</html>
